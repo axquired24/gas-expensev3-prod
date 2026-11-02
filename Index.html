@@ -2,499 +2,33 @@
 <html>
   <head>
     <base target="_top">
-    <style>.flatpickr-calendar{background:transparent;opacity:0;display:none;text-align:center;visibility:hidden;padding:0;-webkit-animation:none;animation:none;direction:ltr;border:0;font-size:14px;line-height:24px;border-radius:5px;position:absolute;width:307.875px;-webkit-box-sizing:border-box;box-sizing:border-box;-ms-touch-action:manipulation;touch-action:manipulation;background:#fff;-webkit-box-shadow:1px 0 0 #e6e6e6,-1px 0 0 #e6e6e6,0 1px 0 #e6e6e6,0 -1px 0 #e6e6e6,0 3px 13px rgba(0,0,0,0.08);box-shadow:1px 0 0 #e6e6e6,-1px 0 0 #e6e6e6,0 1px 0 #e6e6e6,0 -1px 0 #e6e6e6,0 3px 13px rgba(0,0,0,0.08)}.flatpickr-calendar.open,.flatpickr-calendar.inline{opacity:1;max-height:640px;visibility:visible}.flatpickr-calendar.open{display:inline-block;z-index:99999}.flatpickr-calendar.animate.open{-webkit-animation:fpFadeInDown 300ms cubic-bezier(.23,1,.32,1);animation:fpFadeInDown 300ms cubic-bezier(.23,1,.32,1)}.flatpickr-calendar.inline{display:block;position:relative;top:2px}.flatpickr-calendar.static{position:absolute;top:calc(100% + 2px)}.flatpickr-calendar.static.open{z-index:999;display:block}.flatpickr-calendar.multiMonth .flatpickr-days .dayContainer:nth-child(n+1) .flatpickr-day.inRange:nth-child(7n+7){-webkit-box-shadow:none !important;box-shadow:none !important}.flatpickr-calendar.multiMonth .flatpickr-days .dayContainer:nth-child(n+2) .flatpickr-day.inRange:nth-child(7n+1){-webkit-box-shadow:-2px 0 0 #e6e6e6,5px 0 0 #e6e6e6;box-shadow:-2px 0 0 #e6e6e6,5px 0 0 #e6e6e6}.flatpickr-calendar .hasWeeks .dayContainer,.flatpickr-calendar .hasTime .dayContainer{border-bottom:0;border-bottom-right-radius:0;border-bottom-left-radius:0}.flatpickr-calendar .hasWeeks .dayContainer{border-left:0}.flatpickr-calendar.hasTime .flatpickr-time{height:40px;border-top:1px solid #e6e6e6}.flatpickr-calendar.noCalendar.hasTime .flatpickr-time{height:auto}.flatpickr-calendar:before,.flatpickr-calendar:after{position:absolute;display:block;pointer-events:none;border:solid transparent;content:'';height:0;width:0;left:22px}.flatpickr-calendar.rightMost:before,.flatpickr-calendar.arrowRight:before,.flatpickr-calendar.rightMost:after,.flatpickr-calendar.arrowRight:after{left:auto;right:22px}.flatpickr-calendar.arrowCenter:before,.flatpickr-calendar.arrowCenter:after{left:50%;right:50%}.flatpickr-calendar:before{border-width:5px;margin:0 -5px}.flatpickr-calendar:after{border-width:4px;margin:0 -4px}.flatpickr-calendar.arrowTop:before,.flatpickr-calendar.arrowTop:after{bottom:100%}.flatpickr-calendar.arrowTop:before{border-bottom-color:#e6e6e6}.flatpickr-calendar.arrowTop:after{border-bottom-color:#fff}.flatpickr-calendar.arrowBottom:before,.flatpickr-calendar.arrowBottom:after{top:100%}.flatpickr-calendar.arrowBottom:before{border-top-color:#e6e6e6}.flatpickr-calendar.arrowBottom:after{border-top-color:#fff}.flatpickr-calendar:focus{outline:0}.flatpickr-wrapper{position:relative;display:inline-block}.flatpickr-months{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex}.flatpickr-months .flatpickr-month{background:transparent;color:rgba(0,0,0,0.9);fill:rgba(0,0,0,0.9);height:34px;line-height:1;text-align:center;position:relative;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;overflow:hidden;-webkit-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1}.flatpickr-months .flatpickr-prev-month,.flatpickr-months .flatpickr-next-month{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;text-decoration:none;cursor:pointer;position:absolute;top:0;height:34px;padding:10px;z-index:3;color:rgba(0,0,0,0.9);fill:rgba(0,0,0,0.9)}.flatpickr-months .flatpickr-prev-month.flatpickr-disabled,.flatpickr-months .flatpickr-next-month.flatpickr-disabled{display:none}.flatpickr-months .flatpickr-prev-month i,.flatpickr-months .flatpickr-next-month i{position:relative}.flatpickr-months .flatpickr-prev-month.flatpickr-prev-month,.flatpickr-months .flatpickr-next-month.flatpickr-prev-month{/*
-      /*rtl:begin:ignore*/left:0/*
-      /*rtl:end:ignore*/}/*
-      /*rtl:begin:ignore*/
-/*
-      /*rtl:end:ignore*/
-.flatpickr-months .flatpickr-prev-month.flatpickr-next-month,.flatpickr-months .flatpickr-next-month.flatpickr-next-month{/*
-      /*rtl:begin:ignore*/right:0/*
-      /*rtl:end:ignore*/}/*
-      /*rtl:begin:ignore*/
-/*
-      /*rtl:end:ignore*/
-.flatpickr-months .flatpickr-prev-month:hover,.flatpickr-months .flatpickr-next-month:hover{color:#959ea9}.flatpickr-months .flatpickr-prev-month:hover svg,.flatpickr-months .flatpickr-next-month:hover svg{fill:#f64747}.flatpickr-months .flatpickr-prev-month svg,.flatpickr-months .flatpickr-next-month svg{width:14px;height:14px}.flatpickr-months .flatpickr-prev-month svg path,.flatpickr-months .flatpickr-next-month svg path{-webkit-transition:fill .1s;transition:fill .1s;fill:inherit}.numInputWrapper{position:relative;height:auto}.numInputWrapper input,.numInputWrapper span{display:inline-block}.numInputWrapper input{width:100%}.numInputWrapper input::-ms-clear{display:none}.numInputWrapper input::-webkit-outer-spin-button,.numInputWrapper input::-webkit-inner-spin-button{margin:0;-webkit-appearance:none}.numInputWrapper span{position:absolute;right:0;width:14px;padding:0 4px 0 2px;height:50%;line-height:50%;opacity:0;cursor:pointer;border:1px solid rgba(57,57,57,0.15);-webkit-box-sizing:border-box;box-sizing:border-box}.numInputWrapper span:hover{background:rgba(0,0,0,0.1)}.numInputWrapper span:active{background:rgba(0,0,0,0.2)}.numInputWrapper span:after{display:block;content:"";position:absolute}.numInputWrapper span.arrowUp{top:0;border-bottom:0}.numInputWrapper span.arrowUp:after{border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:4px solid rgba(57,57,57,0.6);top:26%}.numInputWrapper span.arrowDown{top:50%}.numInputWrapper span.arrowDown:after{border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid rgba(57,57,57,0.6);top:40%}.numInputWrapper span svg{width:inherit;height:auto}.numInputWrapper span svg path{fill:rgba(0,0,0,0.5)}.numInputWrapper:hover{background:rgba(0,0,0,0.05)}.numInputWrapper:hover span{opacity:1}.flatpickr-current-month{font-size:135%;line-height:inherit;font-weight:300;color:inherit;position:absolute;width:75%;left:12.5%;padding:7.48px 0 0 0;line-height:1;height:34px;display:inline-block;text-align:center;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}.flatpickr-current-month span.cur-month{font-family:inherit;font-weight:700;color:inherit;display:inline-block;margin-left:.5ch;padding:0}.flatpickr-current-month span.cur-month:hover{background:rgba(0,0,0,0.05)}.flatpickr-current-month .numInputWrapper{width:6ch;width:7ch\0;display:inline-block}.flatpickr-current-month .numInputWrapper span.arrowUp:after{border-bottom-color:rgba(0,0,0,0.9)}.flatpickr-current-month .numInputWrapper span.arrowDown:after{border-top-color:rgba(0,0,0,0.9)}.flatpickr-current-month input.cur-year{background:transparent;-webkit-box-sizing:border-box;box-sizing:border-box;color:inherit;cursor:text;padding:0 0 0 .5ch;margin:0;display:inline-block;font-size:inherit;font-family:inherit;font-weight:300;line-height:inherit;height:auto;border:0;border-radius:0;vertical-align:initial;-webkit-appearance:textfield;-moz-appearance:textfield;appearance:textfield}.flatpickr-current-month input.cur-year:focus{outline:0}.flatpickr-current-month input.cur-year[disabled],.flatpickr-current-month input.cur-year[disabled]:hover{font-size:100%;color:rgba(0,0,0,0.5);background:transparent;pointer-events:none}.flatpickr-current-month .flatpickr-monthDropdown-months{appearance:menulist;background:transparent;border:none;border-radius:0;box-sizing:border-box;color:inherit;cursor:pointer;font-size:inherit;font-family:inherit;font-weight:300;height:auto;line-height:inherit;margin:-1px 0 0 0;outline:none;padding:0 0 0 .5ch;position:relative;vertical-align:initial;-webkit-box-sizing:border-box;-webkit-appearance:menulist;-moz-appearance:menulist;width:auto}.flatpickr-current-month .flatpickr-monthDropdown-months:focus,.flatpickr-current-month .flatpickr-monthDropdown-months:active{outline:none}.flatpickr-current-month .flatpickr-monthDropdown-months:hover{background:rgba(0,0,0,0.05)}.flatpickr-current-month .flatpickr-monthDropdown-months .flatpickr-monthDropdown-month{background-color:transparent;outline:none;padding:0}.flatpickr-weekdays{background:transparent;text-align:center;overflow:hidden;width:100%;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-align:center;-webkit-align-items:center;-ms-flex-align:center;align-items:center;height:28px}.flatpickr-weekdays .flatpickr-weekdaycontainer{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1}span.flatpickr-weekday{cursor:default;font-size:90%;background:transparent;color:rgba(0,0,0,0.54);line-height:1;margin:0;text-align:center;display:block;-webkit-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1;font-weight:bolder}.dayContainer,.flatpickr-weeks{padding:1px 0 0 0}.flatpickr-days{position:relative;overflow:hidden;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-align:start;-webkit-align-items:flex-start;-ms-flex-align:start;align-items:flex-start;width:307.875px}.flatpickr-days:focus{outline:0}.dayContainer{padding:0;outline:0;text-align:left;width:307.875px;min-width:307.875px;max-width:307.875px;-webkit-box-sizing:border-box;box-sizing:border-box;display:inline-block;display:-ms-flexbox;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-wrap:wrap;-ms-flex-pack:justify;-webkit-justify-content:space-around;justify-content:space-around;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);opacity:1}.dayContainer + .dayContainer{-webkit-box-shadow:-1px 0 0 #e6e6e6;box-shadow:-1px 0 0 #e6e6e6}.flatpickr-day{background:none;border:1px solid transparent;border-radius:150px;-webkit-box-sizing:border-box;box-sizing:border-box;color:#393939;cursor:pointer;font-weight:400;width:14.2857143%;-webkit-flex-basis:14.2857143%;-ms-flex-preferred-size:14.2857143%;flex-basis:14.2857143%;max-width:39px;height:39px;line-height:39px;margin:0;display:inline-block;position:relative;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;text-align:center}.flatpickr-day.inRange,.flatpickr-day.prevMonthDay.inRange,.flatpickr-day.nextMonthDay.inRange,.flatpickr-day.today.inRange,.flatpickr-day.prevMonthDay.today.inRange,.flatpickr-day.nextMonthDay.today.inRange,.flatpickr-day:hover,.flatpickr-day.prevMonthDay:hover,.flatpickr-day.nextMonthDay:hover,.flatpickr-day:focus,.flatpickr-day.prevMonthDay:focus,.flatpickr-day.nextMonthDay:focus{cursor:pointer;outline:0;background:#e6e6e6;border-color:#e6e6e6}.flatpickr-day.today{border-color:#959ea9}.flatpickr-day.today:hover,.flatpickr-day.today:focus{border-color:#959ea9;background:#959ea9;color:#fff}.flatpickr-day.selected,.flatpickr-day.startRange,.flatpickr-day.endRange,.flatpickr-day.selected.inRange,.flatpickr-day.startRange.inRange,.flatpickr-day.endRange.inRange,.flatpickr-day.selected:focus,.flatpickr-day.startRange:focus,.flatpickr-day.endRange:focus,.flatpickr-day.selected:hover,.flatpickr-day.startRange:hover,.flatpickr-day.endRange:hover,.flatpickr-day.selected.prevMonthDay,.flatpickr-day.startRange.prevMonthDay,.flatpickr-day.endRange.prevMonthDay,.flatpickr-day.selected.nextMonthDay,.flatpickr-day.startRange.nextMonthDay,.flatpickr-day.endRange.nextMonthDay{background:#569ff7;-webkit-box-shadow:none;box-shadow:none;color:#fff;border-color:#569ff7}.flatpickr-day.selected.startRange,.flatpickr-day.startRange.startRange,.flatpickr-day.endRange.startRange{border-radius:50px 0 0 50px}.flatpickr-day.selected.endRange,.flatpickr-day.startRange.endRange,.flatpickr-day.endRange.endRange{border-radius:0 50px 50px 0}.flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n+1)),.flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n+1)),.flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n+1)){-webkit-box-shadow:-10px 0 0 #569ff7;box-shadow:-10px 0 0 #569ff7}.flatpickr-day.selected.startRange.endRange,.flatpickr-day.startRange.startRange.endRange,.flatpickr-day.endRange.startRange.endRange{border-radius:50px}.flatpickr-day.inRange{border-radius:0;-webkit-box-shadow:-5px 0 0 #e6e6e6,5px 0 0 #e6e6e6;box-shadow:-5px 0 0 #e6e6e6,5px 0 0 #e6e6e6}.flatpickr-day.flatpickr-disabled,.flatpickr-day.flatpickr-disabled:hover,.flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay,.flatpickr-day.notAllowed,.flatpickr-day.notAllowed.prevMonthDay,.flatpickr-day.notAllowed.nextMonthDay{color:rgba(57,57,57,0.3);background:transparent;border-color:transparent;cursor:default}.flatpickr-day.flatpickr-disabled,.flatpickr-day.flatpickr-disabled:hover{cursor:not-allowed;color:rgba(57,57,57,0.1)}.flatpickr-day.week.selected{border-radius:0;-webkit-box-shadow:-5px 0 0 #569ff7,5px 0 0 #569ff7;box-shadow:-5px 0 0 #569ff7,5px 0 0 #569ff7}.flatpickr-day.hidden{visibility:hidden}.rangeMode .flatpickr-day{margin-top:1px}.flatpickr-weekwrapper{float:left}.flatpickr-weekwrapper .flatpickr-weeks{padding:0 12px;-webkit-box-shadow:1px 0 0 #e6e6e6;box-shadow:1px 0 0 #e6e6e6}.flatpickr-weekwrapper .flatpickr-weekday{float:none;width:100%;line-height:28px}.flatpickr-weekwrapper span.flatpickr-day,.flatpickr-weekwrapper span.flatpickr-day:hover{display:block;width:100%;max-width:none;color:rgba(57,57,57,0.3);background:transparent;cursor:default;border:none}.flatpickr-innerContainer{display:block;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-sizing:border-box;box-sizing:border-box;overflow:hidden}.flatpickr-rContainer{display:inline-block;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}.flatpickr-time{text-align:center;outline:0;display:block;height:0;line-height:40px;max-height:40px;-webkit-box-sizing:border-box;box-sizing:border-box;overflow:hidden;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex}.flatpickr-time:after{content:"";display:table;clear:both}.flatpickr-time .numInputWrapper{-webkit-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1;width:40%;height:40px;float:left}.flatpickr-time .numInputWrapper span.arrowUp:after{border-bottom-color:#393939}.flatpickr-time .numInputWrapper span.arrowDown:after{border-top-color:#393939}.flatpickr-time.hasSeconds .numInputWrapper{width:26%}.flatpickr-time.time24hr .numInputWrapper{width:49%}.flatpickr-time input{background:transparent;-webkit-box-shadow:none;box-shadow:none;border:0;border-radius:0;text-align:center;margin:0;padding:0;height:inherit;line-height:inherit;color:#393939;font-size:14px;position:relative;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-appearance:textfield;-moz-appearance:textfield;appearance:textfield}.flatpickr-time input.flatpickr-hour{font-weight:bold}.flatpickr-time input.flatpickr-minute,.flatpickr-time input.flatpickr-second{font-weight:400}.flatpickr-time input:focus{outline:0;border:0}.flatpickr-time .flatpickr-time-separator,.flatpickr-time .flatpickr-am-pm{height:inherit;float:left;line-height:inherit;color:#393939;font-weight:bold;width:2%;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-align-self:center;-ms-flex-item-align:center;align-self:center}.flatpickr-time .flatpickr-am-pm{outline:0;width:18%;cursor:pointer;text-align:center;font-weight:400}.flatpickr-time input:hover,.flatpickr-time .flatpickr-am-pm:hover,.flatpickr-time input:focus,.flatpickr-time .flatpickr-am-pm:focus{background:#eee}.flatpickr-input[readonly]{cursor:pointer}@-webkit-keyframes fpFadeInDown{from{opacity:0;-webkit-transform:translate3d(0,-20px,0);transform:translate3d(0,-20px,0)}to{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}}@keyframes fpFadeInDown{from{opacity:0;-webkit-transform:translate3d(0,-20px,0);transform:translate3d(0,-20px,0)}to{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}}</style>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <style>
-      :root {
-        color-scheme: dark;
-        --bg: #121212;
-        --box: #1e1e1e;
-        --border: #2a2a2a;
-        --text: #e6e6e6;
-        --muted: #9aa0a6;
-        --accent: #0a84ff;
-        --error: #ff6b6b;
-      }
-      *, *::before, *::after { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        padding: calc(56px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
-      }
-      .box {
-        background: var(--box);
-        border: 1px solid var(--border);
-        padding: 15px;
-        border-radius: 8px;
-        margin: 0 auto 15px;
-        max-width: 640px;
-      }
-      .version-inline { font-size: 12px; color: var(--muted); margin-left: 8px; font-weight: normal; }
-      .category-sums { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-      .sum-item { background: #232323; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; display: flex; gap: 8px; align-items: center; font-size: 14px; }
-      .sum-item .label { color: var(--muted); }
-      .sum-item .value { font-weight: bold; }
-      .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
-      table { min-width: 560px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
-      th, td { white-space: nowrap; padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-      th { background: #232323; color: var(--muted); }
-      th.amount, td.amount {
-        position: sticky;
-        left: 0;
-        background: var(--box);
-        z-index: 2;
-        text-align: right;
-        box-shadow: 2px 0 4px rgba(0,0,0,0.4);
-      }
-      th.amount { background: #232323; }
-      .error-msg { color: var(--error); font-weight: bold; }
-      .filter-select {
-        padding: 10px;
-        font-size: 14px;
-        min-height: 40px;
-        border-radius: 6px;
-        border: 1px solid #3a3a3a;
-        background: #2a2a2a;
-        color: var(--text);
-        width: 100%;
-        margin: 8px 0;
-      }
-      .loaded-info { color: var(--muted); font-size: 12px; margin: 0; }
-
-      /* Top bar */
-      .top-bar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        margin: 0 auto;
-        max-width: 640px;
-        height: 48px;
-        padding: 0 calc(8px + env(safe-area-inset-right)) 0 calc(8px + env(safe-area-inset-left));
-        background: var(--box);
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        z-index: 20;
-      }
-      .hamburger-wrap { position: relative; flex: 1; min-width: 0; }
-      .hamburger-btn {
-        background: transparent;
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 6px 12px;
-        font-size: 14px;
-        min-height: 0;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        max-width: 100%;
-      }
-      .hamburger-btn:hover { filter: brightness(1.1); background: #2a2a2a; }
-      .hamburger-icon { font-size: 16px; line-height: 1; }
-      .hamburger-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .hamburger-menu {
-        position: absolute;
-        top: calc(100% + 4px);
-        left: 0;
-        min-width: 180px;
-        background: var(--box);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        z-index: 25;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-      }
-      .menu-item {
-        background: transparent;
-        color: var(--text);
-        border: none;
-        border-radius: 0;
-        padding: 12px 14px;
-        font-size: 14px;
-        text-align: left;
-        min-height: 0;
-      }
-      .menu-item:hover { background: #2a2a2a; filter: none; }
-      .menu-item.active { color: var(--accent); }
-      .top-bar .right { display: flex; align-items: center; gap: 6px; }
-      .month-pill {
-        background: #2a2a2a;
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 13px;
-        white-space: nowrap;
-        cursor: pointer;
-        margin: 0;
-        font-weight: normal;
-        text-align: center;
-        min-height: 0;
-      }
-      .month-pill::placeholder { color: var(--muted); }
-      .hidden-on-add { display: none !important; }
-      .refresh-btn { padding: 6px 10px; font-size: 13px; min-height: 0; }
-
-      /* Bottom bar (info only) */
-      .bottom-bar {
-        position: fixed;
-        left: 0;
-        right: 0;
-        margin: 0 auto;
-        max-width: 640px;
-        bottom: 0;
-        padding: calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
-        background: var(--box);
-        border-top: 1px solid var(--border);
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        z-index: 10;
-      }
-
-      /* flatpickr dark theme overrides */
-      .flatpickr-calendar {
-        background: var(--box);
-        border: 1px solid var(--border);
-        color: var(--text);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      }
-      .flatpickr-calendar.arrowTop::before,
-      .flatpickr-calendar.arrowTop::after { border-bottom-color: var(--border); }
-      .flatpickr-calendar.arrowBottom::before,
-      .flatpickr-calendar.arrowBottom::after { border-top-color: var(--border); }
-      .flatpickr-current-month .flatpickr-month,
-      .flatpickr-current-month input.cur-year {
-        color: var(--text);
-      }
-      .flatpickr-current-month .numInputWrapper:hover { background: #2a2a2a; }
-      .flatpickr-monthSelect-month {
-        color: var(--text);
-        border: 1px solid var(--border);
-        background: transparent;
-      }
-      .flatpickr-monthSelect-month:hover { background: #2a2a2a; }
-      .flatpickr-monthSelect-month.selected {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-      }
-      .flatpickr-weekday { color: var(--muted); }
-      .flatpickr-day { color: var(--text); }
-      .flatpickr-day:hover { background: #2a2a2a; }
-      .flatpickr-day.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
-      .flatpickr-day.today { border-color: var(--accent); }
-      .flatpickr-day.prevMonthDay,
-      .flatpickr-day.nextMonthDay { color: var(--muted); }
-      .flatpickr-monthSelect-month.today { border-color: var(--accent); }
-
-      /* Floating + button (Expenses tab) */
-      .fab {
-        position: fixed;
-        right: calc(16px + env(safe-area-inset-right));
-        bottom: calc(64px + env(safe-area-inset-bottom));
-        max-width: 640px;
-        margin: 0 auto;
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        background: var(--accent);
-        color: #fff;
-        border: none;
-        font-size: 26px;
-        line-height: 1;
-        cursor: pointer;
-        z-index: 15;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-      }
-      .fab:hover { filter: brightness(1.1); }
-      /* anchor FAB to right edge of the centered 640px column */
-      .fab-wrap { position: fixed; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; z-index: 15; }
-      .fab-wrap .fab { pointer-events: auto; position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(64px + env(safe-area-inset-bottom)); }
-
-      /* Add Expense tab */
-      .add-expense-view {
-        display: flex;
-        flex-direction: column;
-        max-width: 640px;
-        margin: 0 auto;
-        padding-bottom: 80px;
-      }
-      .chat-history {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        padding: 4px 0 16px;
-      }
-      .chat-bubble {
-        padding: 8px 12px;
-        border-radius: 12px;
-        max-width: 80%;
-        font-size: 14px;
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-      .chat-bubble.user {
-        align-self: flex-end;
-        background: var(--accent);
-        color: #fff;
-        border-bottom-right-radius: 4px;
-      }
-      .chat-bubble.clickable {
-        cursor: pointer;
-        border-color: var(--accent);
-        color: var(--accent);
-        font-weight: 500;
-      }
-      .chat-bubble.clickable:hover { background: var(--accent); color: #fff; }
-      .chat-bubble.bot {
-        align-self: flex-start;
-        background: var(--box);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-bottom-left-radius: 4px;
-      }
-      .chat-empty-hint {
-        color: var(--muted);
-        font-size: 13px;
-        text-align: center;
-        padding: 24px 8px;
-      }
-      .chatbox {
-        position: fixed;
-        left: 0;
-        right: 0;
-        margin: 0 auto;
-        max-width: 640px;
-        bottom: 0;
-        padding: 8px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
-        background: var(--box);
-        border-top: 1px solid var(--border);
-        display: flex;
-        gap: 8px;
-        align-items: flex-end;
-        z-index: 20;
-      }
-      .chatbox textarea {
-        flex: 1;
-        min-height: 40px;
-        max-height: 120px;
-        resize: none;
-        padding: 10px 12px;
-        font-size: 16px;
-        border-radius: 18px;
-        border: 1px solid #3a3a3a;
-        background: #2a2a2a;
-        color: var(--text);
-        font-family: inherit;
-      }
-      .plane-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: var(--accent);
-        color: #fff;
-        border: none;
-        font-size: 18px;
-        cursor: pointer;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .plane-btn:hover { filter: brightness(1.1); }
-      .plane-btn:disabled { background: #555; cursor: not-allowed; }
-
-      /* Tag autocomplete */
-      .tag-suggest {
-        position: fixed;
-        left: 8px;
-        right: 8px;
-        margin: 0 auto;
-        max-width: 640px;
-        bottom: 64px;
-        background: var(--box);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        max-height: 180px;
-        overflow-y: auto;
-        z-index: 25;
-        box-shadow: 0 -2px 8px rgba(0,0,0,0.3);
-      }
-      .tag-suggest-item {
-        padding: 10px 14px;
-        font-size: 14px;
-        color: var(--text);
-        cursor: pointer;
-      }
-      .tag-suggest-item:hover { background: #2a2a2a; }
-
-      /* Preview table */
-      .preview-wrap { margin: 12px 0; overflow-x: auto; }
-      .preview-wrap table { min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; width: 100%; }
-      .preview-wrap th { background: #232323; color: var(--muted); padding: 8px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--border); }
-      .preview-wrap td { padding: 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-      .preview-wrap td.amount.neg { background: #3a2222; }
-      .preview-wrap td.amount.pos { background: #1a3322; }
-      .table-wrap td.amount.neg { background: #3a2222; }
-      .table-wrap td.amount.pos { background: #1a3322; }
-      .preview-wrap tr { cursor: pointer; }
-      .preview-wrap tr:hover td { background: #232323; }
-      .preview-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: 8px 0; }
-      .submit-btn { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 14px; cursor: pointer; }
-      .submit-btn:hover { filter: brightness(1.1); }
-      .submit-btn:disabled { background: #555; cursor: not-allowed; }
-
-      /* Spinner */
-      .spinner {
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        border: 2px solid var(--accent);
-        border-top-color: transparent;
-        border-radius: 50%;
-        animation: spin 0.8s linear infinite;
-      }
-      @keyframes spin { to { transform: rotate(360deg); } }
-
-      /* Toast */
-      .toast {
-        position: fixed;
-        top: calc(56px + env(safe-area-inset-top));
-        left: 50%;
-        transform: translateX(-50%);
-        background: var(--box);
-        border: 1px solid var(--accent);
-        color: var(--text);
-        padding: 8px 16px;
-        border-radius: 8px;
-        font-size: 13px;
-        z-index: 100;
-        max-width: 90%;
-        text-align: center;
-      }
-
-      /* Edit modal */
-      .modal-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.6);
-        z-index: 90;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .edit-modal {
-        background: var(--box);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 20px;
-        width: calc(100% - 32px);
-        max-width: 360px;
-        z-index: 100;
-        max-height: 90vh;
-        overflow-y: auto;
-        position: relative;
-      }
-      .modal-close {
-        position: absolute;
-        top: 8px;
-        right: 12px;
-        background: transparent;
-        border: none;
-        color: var(--muted);
-        font-size: 22px;
-        cursor: pointer;
-        padding: 4px 8px;
-        line-height: 1;
-      }
-      .modal-close:hover { color: var(--text); }
-      .amount-preview { font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
-      .edit-modal h3 { margin: 0 0 16px; font-size: 16px; }
-      .edit-modal label.field-label {
-        display: block;
-        margin: 12px 0 4px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .edit-modal input[type="tel"],
-      .edit-modal input[type="text"],
-      .edit-modal input[type="date"] {
-        width: 100%;
-        padding: 10px;
-        font-size: 16px;
-        border-radius: 6px;
-        border: 1px solid #3a3a3a;
-        background: #2a2a2a;
-        color: var(--text);
-        font-family: inherit;
-      }
-      .edit-modal .radio-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 8px;
-      }
-      .edit-modal .radio-group label {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        color: var(--text);
-        font-size: 13px;
-        margin: 0;
-        padding: 4px 8px;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        cursor: pointer;
-        background: #232323;
-      }
-      .edit-modal .radio-group label:has(input:checked) {
-        border-color: var(--accent);
-        color: #fff;
-        background: rgba(10,132,255,0.2);
-      }
-      .edit-modal .radio-group input { margin: 0; }
-      .edit-modal .actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 8px;
-        margin-top: 16px;
-      }
-      .edit-modal .actions button { padding: 8px 16px; border-radius: 6px; font-size: 14px; cursor: pointer; border: none; }
-      .edit-modal .btn-reset { background: #2a2a2a; color: var(--text); border: 1px solid var(--border); }
-      .edit-modal .btn-save { background: var(--accent); color: #fff; }
-
-      @media (min-width: 600px) {
-        .box { padding: 20px; }
-      }
+      :root,[data-bs-theme="dark"]{color-scheme:dark;--canvas:#0d1118;--surface:#161d28;--raised:#1d2735;--ink:#f2f5fa;--muted:#a7b3c5;--line:#2a3648;--accent:#8aaeff;--action:#285de5;--negative:#ff9ea8;--positive:#74ddb4;--bs-body-bg:var(--canvas);--bs-body-color:var(--ink);--bs-primary:var(--action);--bs-border-color:var(--line);--bs-body-font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+      [data-bs-theme="light"]{color-scheme:light;--canvas:#f4f6fa;--surface:#fff;--raised:#eef2f7;--ink:#172033;--muted:#59667b;--line:#dce3ed;--accent:#285de5;--action:#285de5;--negative:#b4233d;--positive:#087a54;--bs-body-bg:var(--canvas);--bs-body-color:var(--ink);--bs-primary:var(--action);--bs-border-color:var(--line)}
+      *{box-sizing:border-box}body{margin:0;padding:0 0 calc(82px + env(safe-area-inset-bottom));background:var(--canvas);color:var(--ink);font:16px/1.45 var(--bs-body-font-family)}button,input,textarea,select{font:inherit}button{color:inherit}#app{width:min(100%,390px);min-height:100dvh;margin-inline:auto;padding:env(safe-area-inset-top) 16px 24px}
+      .app-header{position:sticky;top:0;z-index:20;margin:0 -16px 24px;padding:8px 16px 12px;background:var(--canvas);border-bottom:1px solid var(--line)}.brand-row,.period-row,.section-heading,.transaction-top,.transaction-meta,.debt-top,.sheet-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:14px;font-weight:700;letter-spacing:.02em}.page-title{font-size:24px;font-weight:700;line-height:1.2;margin:16px 0}.theme-toggle,.icon-button{width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:grid;place-items:center}.period-row{margin-top:12px}.month-pill{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0 14px;font-size:14px;text-align:left;display:flex;align-items:center;gap:10px;cursor:pointer}.month-pill span{flex:1}.month-pill i:last-child{color:var(--muted)}
+      .page-content{display:grid;gap:24px}.summary{padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}.eyebrow,.meta,.transaction-meta,.muted{color:var(--muted);font-size:13px}.summary-value{display:block;margin:8px 0;font-size:32px;line-height:1.1;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.section-heading{margin:0 0 10px}.section-title{font-size:16px;font-weight:700;margin:0}.category-list{display:grid;gap:0}.category-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.category-row:last-child{border:0}.result-count{color:var(--muted);font-size:13px;margin:0 0 4px}
+      .transaction-list{display:grid}.transaction{padding:16px 0;border-bottom:1px solid var(--line);min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;-webkit-overflow-scrolling:touch}.transaction::-webkit-scrollbar{height:4px}.transaction::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}.transaction:first-child{padding-top:8px}.transaction-description{white-space:nowrap;flex:0 0 auto}.transaction-top{width:max-content;min-width:100%;flex-wrap:nowrap}.transaction-amount{white-space:nowrap;flex:0 0 auto;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.transaction-amount.neg{color:var(--negative)}.transaction-amount.pos{color:var(--positive)}.transaction-meta{width:max-content;min-width:100%;justify-content:flex-start;flex-wrap:nowrap;white-space:nowrap;margin-top:7px}.status-line,.error-banner,.empty-state{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:14px}.error-banner{border-color:color-mix(in srgb,var(--negative) 45%,var(--line));color:var(--negative)}.empty-state{text-align:center;padding:28px 18px}.empty-state p{color:var(--muted);margin:6px 0 14px}
+      .disclosure{border-top:1px solid var(--line);padding-top:12px}.disclosure summary{cursor:pointer;color:var(--muted);font-size:13px}.disclosure-body{padding-top:10px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+      .filter-select,.form-control,.form-select{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--raised);color:var(--ink)}.filter-select{width:100%;padding:0 14px}.form-control:focus,.form-select:focus,.month-pill:focus{background:var(--raised);color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+      .debt-list{display:grid;gap:12px}.debt-card{padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}.debt-name{font-size:15px;font-weight:700}.debt-balance{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums;margin:12px 0 4px}.debt-status{font-size:13px;color:var(--muted)}.debt-actions{display:flex;justify-content:flex-end;margin-top:12px}.btn-primary{--bs-btn-bg:var(--action);--bs-btn-border-color:var(--action);--bs-btn-hover-bg:var(--action);--bs-btn-hover-border-color:var(--action);min-height:46px;border-radius:12px;font-weight:650}.btn-outline-secondary{--bs-btn-color:var(--ink);--bs-btn-border-color:var(--line);--bs-btn-hover-color:var(--ink);--bs-btn-hover-bg:var(--raised);--bs-btn-hover-border-color:var(--line);min-height:44px;border-radius:12px}
+      .bottom-nav{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,390px);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}.nav-button{min-width:0;min-height:56px;border:0;border-radius:14px;background:transparent;color:var(--muted);display:grid;align-content:center;justify-items:center;gap:3px;font-size:11px}.nav-button i{font-size:19px;line-height:1}.nav-button.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:700}.nav-button.add{color:#fff;background:var(--action)}
+      .add-expense-view{display:grid;gap:16px}.add-hint{color:var(--muted);font-size:13px;margin:0}.expense-input{width:100%;min-height:132px;resize:vertical;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font-size:16px}.preset-bar{display:flex;justify-content:space-between;align-items:center;gap:8px}.preset-row{display:flex;gap:8px;align-items:center}.preset-editor{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.preview-list{display:grid;gap:8px}.preview-item{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.preview-item .transaction-top{cursor:pointer}.preview-actions{display:grid;gap:8px}.chat-history{display:grid;gap:8px}.chat-bubble{padding:10px 12px;border-radius:14px;background:var(--surface);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.chat-bubble.user{background:var(--raised)}.chat-bubble.clickable{color:var(--accent);cursor:pointer}
+      .tag-suggest{position:absolute;z-index:25;left:16px;right:16px;margin-top:-12px;max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.tag-suggest-item{padding:10px 14px;cursor:pointer}.tag-suggest-item:hover{background:var(--raised)}
+      .ev-toast{position:fixed;z-index:80;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);width:min(calc(100% - 32px),358px);padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 12px 32px #0003;font-size:14px}.ev-overlay{position:fixed;z-index:60;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:#05080db8}.ev-sheet{width:min(100%,390px);max-height:min(85dvh,720px);overflow:auto;padding:22px 18px 18px;border:1px solid var(--line);border-radius:24px;background:var(--surface);color:var(--ink);box-shadow:0 -12px 40px #0003}.ev-sheet h2{font-size:20px;margin:0 0 8px}.ev-sheet .radio-group{display:flex;flex-wrap:wrap;gap:8px}.ev-sheet .radio-group label{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--raised);font-size:13px}.ev-sheet input[type=text],.ev-sheet input[type=date]{width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--raised);color:var(--ink)}.sheet-actions{justify-content:flex-end;margin-top:18px}
+      .month-picker-backdrop{position:fixed;z-index:55;inset:0;display:grid;place-items:center;padding:16px;background:#05080db8}.month-picker{width:min(100%,360px);padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px #0005}.month-picker-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.month-picker-year{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.month-picker-arrow{width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--raised);color:var(--ink)}.month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.month-option{min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--raised);color:var(--ink);font-size:14px}.month-option.selected{background:var(--action);border-color:var(--action);color:#fff;font-weight:700}.month-picker-footer{display:flex;justify-content:flex-end;margin-top:14px}
+      .spinner-border{color:var(--accent)}.version-inline{color:var(--muted);font-size:11px;font-weight:500}.error-msg{color:var(--negative)}.edit-modal{max-height:85dvh;overflow:auto}.amount-preview{font-size:13px;color:var(--muted);margin-top:6px}.fab-wrap{display:none}.table-wrap{overflow:visible}table{min-width:0}
+      @media(max-width:350px){#app{padding-inline:14px}.app-header{margin-inline:-14px;padding-inline:14px}.summary{padding:17px}.transaction-top{align-items:flex-start}.preset-row .btn{padding-inline:9px}}
     </style>
     <script type="importmap">
       {
         "imports": {
           "preact": "https://esm.sh/preact@10.23.1",
           "preact/hooks": "https://esm.sh/preact@10.23.1/hooks",
-          "htm/preact": "https://esm.sh/htm@3.1.1/preact?external=preact",
-          "flatpickr": "https://esm.sh/flatpickr@4.6.13"
+          "htm/preact": "https://esm.sh/htm@3.1.1/preact?external=preact"
         }
       }
     </script>
@@ -506,8 +40,6 @@
       import { render } from 'preact';
       import { useState, useEffect, useRef } from 'preact/hooks';
       import { html } from 'htm/preact';
-      import flatpickr from 'flatpickr';
-      import monthSelectPlugin from 'https://esm.sh/flatpickr@4.6.13/dist/plugins/monthSelect.js';
 
       const fetchSheet = (param) => new Promise((resolve, reject) => {
         google.script.run
@@ -515,6 +47,31 @@
           .withFailureHandler(reject)
           .getDevSheet(param, Date.now());
       });
+
+      const callSettleDebt = (month, tag, amount) => new Promise((resolve, reject) => {
+        google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)
+          .settleDebt(month.replace('-', ''), tag, amount);
+      });
+      const storageRead = (key, fallback) => {
+        try { const value = localStorage.getItem(key); return value == null ? fallback : JSON.parse(value); }
+        catch (_) { return fallback; }
+      };
+      const storageWrite = (key, value) => {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch (_) { return false; }
+      };
+      const storageRemove = (key) => { try { localStorage.removeItem(key); } catch (_) {} };
+      const cacheScope = location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? 'mock' : 'app';
+      const transactionCacheKey = (m) => `evfam:v1:${cacheScope}:transactions:${m.replace('-', '')}`;
+      const loadCachedSheet = (m) => {
+        const value = storageRead(transactionCacheKey(m), null);
+        const expected = monthToDate(m);
+        const expectedSheet = `Cashbot ${expected.toLocaleString('en-US', { month: 'short' })} ${expected.getFullYear()}`;
+        return value && value.month === m && value.sheetName === expectedSheet && value.success === true
+          && Array.isArray(value.rows) && value.rows.every((r) => Number.isFinite(r.Amount)) ? value : null;
+      };
+      const LOCAL_MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const debtDescription = (tag, m) => `bayar ${tag} bulan ${LOCAL_MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
 
       const extractHashtags = (desc) => {
         if (!desc) return [];
@@ -526,7 +83,7 @@
         if (!m) return '';
         const [y, mm] = m.split('-');
         const date = new Date(Number(y), Number(mm) - 1, 1);
-        return date.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+        return date.toLocaleString('id-ID', { month: 'short', year: 'numeric' });
       };
 
       const monthToDate = (m) => {
@@ -535,12 +92,7 @@
         return new Date(Number(y), Number(mm) - 1, 1);
       };
 
-      const dateToMonth = (d) => {
-        if (!d) return '';
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-      };
-
-      const TAB_LABELS = { expenses: 'Expenses', utang: 'Utang', hashtag: 'Hashtag', 'add-expense': 'Add Expense' };
+      const TAB_LABELS = { expenses: 'Transaksi', utang: 'Utang', hashtag: 'Tag', 'add-expense': 'Tambah pengeluaran' };
 
       const CATEGORY_TAGS = ['#bulanan','#hiburan','#hamil','#pio','#bayi','#gift','#rumah','#bukanbulanan','#ngantor','#nocat'];
       const UTANG_TAGS = ['#utangsuami','#utangistri'];
@@ -619,10 +171,23 @@
         const [category, setCategory] = useState('All');
         const [utangFilter, setUtangFilter] = useState('all');
         const [hashtagFilter, setHashtagFilter] = useState('All');
-        const [result, setResult] = useState(null);
+        const [result, setResult] = useState(() => loadCachedSheet(defaultMonth));
+        const [resultMonth, setResultMonth] = useState(defaultMonth);
+        const [showCategories, setShowCategories] = useState(false);
+        const [cachedAt, setCachedAt] = useState(() => loadCachedSheet(defaultMonth)?.savedAt || null);
         const [loading, setLoading] = useState(false);
+        const [refreshing, setRefreshing] = useState(false);
         const [error, setError] = useState(null);
-        const [menuOpen, setMenuOpen] = useState(false);
+        const [theme, setTheme] = useState(() => storageRead('evfam:theme', 'dark') === 'light' ? 'light' : 'dark');
+        const [presets, setPresets] = useState(() => {
+          const value = storageRead('evfam:presets:v1', []);
+          return Array.isArray(value) ? value.filter((p) => p && p.id && p.name && typeof p.text === 'string') : [];
+        });
+        const [selectedPreset, setSelectedPreset] = useState('');
+        const [presetDraft, setPresetDraft] = useState(null);
+        const [settlingTag, setSettlingTag] = useState('');
+        const [settlement, setSettlement] = useState(null);
+        const requestSequence = useRef(0);
         const [chatInput, setChatInput] = useState('');
         const [previewRows, setPreviewRows] = useState([]);
         const [editingRowIdx, setEditingRowIdx] = useState(null);
@@ -632,10 +197,20 @@
         const [chatHistory, setChatHistory] = useState([]);
         const [tagSuggest, setTagSuggest] = useState({ open: false, list: [], partial: '', caretStart: 0 });
 
-        const menuRef = useRef(null);
-        const monthInputRef = useRef(null);
-        const fpRef = useRef(null);
+        const [monthPickerOpen, setMonthPickerOpen] = useState(false);
+        const [pickerYear, setPickerYear] = useState(Number(defaultMonth.slice(0, 4)));
         const chatInputRef = useRef(null);
+
+        useEffect(() => {
+          document.documentElement.setAttribute('data-bs-theme', theme);
+          storageWrite('evfam:theme', theme);
+        }, [theme]);
+
+        const savePresets = (next) => {
+          if (storageWrite('evfam:presets:v1', next)) { setPresets(next); return true; }
+          showToast('Preset gagal disimpan. Periksa ruang penyimpanan.');
+          return false;
+        };
 
         const cat = (r) => (r.Category && r.Category.trim()) || 'No Category';
 
@@ -644,9 +219,20 @@
             setError('Please select a valid month and year.');
             return;
           }
-          setLoading(true);
+          const sequence = ++requestSequence.current;
+          const cached = loadCachedSheet(m);
+          if (cached) {
+            setResult(cached);
+            setResultMonth(m);
+            setCachedAt(cached.savedAt || null);
+          } else {
+            setResult(null);
+            setResultMonth(m);
+            setCachedAt(null);
+            setLoading(true);
+          }
+          setRefreshing(true);
           setError(null);
-          setResult(null);
           const param = m.replace('-', '');
           try {
             const response = await fetchSheet(param);
@@ -654,49 +240,23 @@
             if (response.success === false || response.success === undefined) {
               throw new Error((response.error && response.error.trim()) || 'Something went wrong');
             }
-            setResult(response);
+            if (sequence !== requestSequence.current) return;
+            const expected = monthToDate(m);
+            const expectedSheet = `Cashbot ${expected.toLocaleString('en-US', { month: 'short' })} ${expected.getFullYear()}`;
+            if (response.sheetName !== expectedSheet) throw new Error(`Returned ${response.sheetName}; selected ${expectedSheet}.`);
+            const snapshot = { ...response, month: m, savedAt: Date.now() };
+            setResult(snapshot);
+            setResultMonth(m);
+            setCachedAt(snapshot.savedAt);
+            if (!storageWrite(transactionCacheKey(m), snapshot)) setError('Data loaded; device cache unavailable.');
           } catch (err) {
-            setError(err.message || 'System Error');
+            if (sequence === requestSequence.current) setError(err.message || 'System Error');
           } finally {
-            setLoading(false);
+            if (sequence === requestSequence.current) { setLoading(false); setRefreshing(false); }
           }
         };
 
         useEffect(() => { load(); }, []);
-
-        useEffect(() => {
-          if (!menuOpen) return;
-          const onClick = (e) => {
-            if (menuRef.current && !menuRef.current.contains(e.target)) {
-              setMenuOpen(false);
-            }
-          };
-          document.addEventListener('click', onClick);
-          return () => document.removeEventListener('click', onClick);
-        }, [menuOpen]);
-
-        useEffect(() => {
-          if (!monthInputRef.current) return;
-          const fp = flatpickr(monthInputRef.current, {
-            plugins: [monthSelectPlugin({
-              shorthand: true,
-              dateFormat: 'M Y',
-              altFormat: 'F Y',
-            })],
-            defaultDate: monthToDate(month),
-            allowInput: false,
-            onChange: (selectedDates) => {
-              if (selectedDates[0]) {
-                const v = dateToMonth(selectedDates[0]);
-                setMonth(v);
-                load(v);
-              }
-            },
-          });
-          fpRef.current = fp;
-          return () => fp.destroy();
-          // eslint-disable-next-line react-hooks/exhaustive-deps
-        }, []);
 
         const handleRefresh = () => { load(); };
 
@@ -833,7 +393,72 @@
 
         const selectTab = (next) => {
           setTab(next);
-          setMenuOpen(false);
+        };
+
+        const settleDebt = async (tag) => {
+          if (settlingTag) return;
+          setSettlingTag(tag);
+          try {
+            const targetMonth = month;
+            const fresh = await fetchSheet(targetMonth.replace('-', ''));
+            if (!fresh || !fresh.success || !Array.isArray(fresh.rows)) throw new Error(fresh?.error || 'Saldo gagal diperbarui.');
+            const expected = monthToDate(targetMonth);
+            const expectedSheet = `Cashbot ${expected.toLocaleString('en-US', { month: 'short' })} ${expected.getFullYear()}`;
+            if (fresh.sheetName !== expectedSheet) throw new Error(`Data sheet tidak cocok: ${fresh.sheetName || 'tanpa nama'}.`);
+            const balance = fresh.rows.reduce((sum, row) =>
+              (row.Description || '').toLowerCase().includes(tag) ? sum + Number(row.Amount || 0) : sum, 0);
+            if (balance >= 0) { showToast(balance === 0 ? 'Already settled.' : 'No outstanding debt to settle.'); return; }
+            setSettlement({ tag, amount: Math.abs(balance), month: targetMonth, sheetName: fresh.sheetName });
+          } catch (err) {
+            showToast(err.message || 'Saldo gagal diperbarui.');
+          } finally {
+            setSettlingTag('');
+          }
+        };
+
+        const confirmDebtSettlement = async () => {
+          if (!settlement || settlingTag) return;
+          setSettlingTag(settlement.tag);
+          try {
+            const { tag, amount, month: target, sheetName } = settlement;
+            const response = await callSettleDebt(target, tag, amount);
+            if (!response?.success) {
+              showToast(response?.error || 'Pelunasan gagal. Memuat ulang saldo.');
+              load(target);
+              return;
+            }
+            storageRemove(transactionCacheKey(target));
+            const targetMonth = response.monthYear || target.replace('-', '');
+            storageRemove(transactionCacheKey(`${targetMonth.slice(0,4)}-${targetMonth.slice(4,6)}`));
+            setSettlement(null);
+            showToast(`Pelunasan tercatat di ${response.sheetName || sheetName}.`);
+            if (targetMonth === target.replace('-', '')) load(target);
+          } catch (err) {
+            showToast(err.message || 'Pelunasan gagal.');
+          } finally {
+            setSettlingTag('');
+          }
+        };
+
+        const applyPreset = () => {
+          const preset = presets.find((p) => p.id === selectedPreset);
+          if (!preset) return;
+          if (chatInput && chatInput !== preset.text && !window.confirm('Replace the current text with this preset?')) return;
+          setChatInput(preset.text);
+          setPreviewRows([]);
+          setTagSuggest({ open: false, list: [], partial: '', caretStart: 0 });
+        };
+
+        const savePresetDraft = () => {
+          const name = presetDraft.name.trim();
+          const text = presetDraft.text;
+          if (!name || !text.trim()) { showToast('Preset name and text are required.'); return; }
+          const next = presetDraft.id
+            ? presets.map((p) => p.id === presetDraft.id ? { ...p, name, text } : p)
+            : [...presets, { id: String(Date.now()), name, text }];
+          if (!savePresets(next)) return;
+          setSelectedPreset(presetDraft.id || next[next.length - 1].id);
+          setPresetDraft(null);
         };
 
         const categories = result
@@ -901,229 +526,59 @@
 
         const formatAmount = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 
+        const expenseTotal = result ? Math.abs(result.rows.reduce((sum, row) => sum + (row.Amount < 0 ? row.Amount : 0), 0)) : 0;
+        const pageLabels = { expenses: 'Transaksi', utang: 'Utang', hashtag: 'Tag', 'add-expense': 'Tambah pengeluaran' };
+        const transactionItem = (row, i, draft = false) => html`
+          <article class="transaction ${draft ? 'preview-item' : ''}" key=${`${row.Date || row.date}-${i}`} onClick=${draft ? () => openEditRow(i) : undefined}>
+            <div class="transaction-top"><span class="transaction-description">${draft ? row.desc : row.Description}</span><span class=${`transaction-amount ${draft ? row.amount < 0 ? 'neg' : row.amount > 0 ? 'pos' : '' : row.Amount < 0 ? 'neg' : row.Amount > 0 ? 'pos' : ''}`}>${draft ? formatRupiah(row.amount) : formatAmount(row.Amount)}</span></div>
+            <div class="transaction-meta"><span>${draft ? row.date : row.Date}</span><span>·</span><span>${draft ? row.categoryTag || 'No Category' : cat(row)}</span>${draft && row.utangTag && html`<span>· ${row.utangTag}</span>`}</div>
+          </article>`;
+
         return html`
-          <div class="top-bar">
-            <div class="hamburger-wrap" ref=${menuRef}>
-              <button class="hamburger-btn" onClick=${() => setMenuOpen((s) => !s)}>
-                <span class="hamburger-icon">☰</span>
-                <span class="hamburger-label">${TAB_LABELS[tab]}</span>
-              </button>
-              ${menuOpen && html`
-                <div class="hamburger-menu">
-                  <button class=${`menu-item ${tab === 'expenses' ? 'active' : ''}`} onClick=${() => selectTab('expenses')}>Expenses</button>
-                  <button class=${`menu-item ${tab === 'utang' ? 'active' : ''}`} onClick=${() => selectTab('utang')}>Utang</button>
-                  <button class=${`menu-item ${tab === 'hashtag' ? 'active' : ''}`} onClick=${() => selectTab('hashtag')}>Hashtag</button>
-                  <button class=${`menu-item ${tab === 'add-expense' ? 'active' : ''}`} onClick=${() => selectTab('add-expense')}>Add Expense</button>
-                </div>
-              `}
+          <header class="app-header">
+            <div class="brand-row"><span class="brand">EV Fam</span><button class="theme-toggle" title=${theme === 'dark' ? 'Mode terang' : 'Mode gelap'} onClick=${() => setTheme(theme === 'dark' ? 'light' : 'dark')}><i class=${`bi ${theme === 'dark' ? 'bi-sun' : 'bi-moon'}`}></i></button></div>
+            <h1 class="page-title">${pageLabels[tab]}</h1>
+            <div class=${`period-row ${tab === 'add-expense' ? 'd-none' : ''}`}>
+              <button class="month-pill" onClick=${() => { setPickerYear(Number(month.slice(0, 4))); setMonthPickerOpen(true); }}><i class="bi bi-calendar3"></i><span>${formatMonth(month)}</span><i class="bi bi-chevron-down"></i></button>
+              <button class="icon-button" title="Muat ulang data" onClick=${handleRefresh} disabled=${refreshing}><i class=${`bi ${refreshing ? 'bi-arrow-repeat' : 'bi-arrow-clockwise'}`}></i></button>
             </div>
-            <div class="right">
-              <input
-                ref=${monthInputRef}
-                class=${`month-pill ${tab === 'add-expense' ? 'hidden-on-add' : ''}`}
-                type="text"
-                placeholder="Select month"
-                value=${formatMonth(month)}
-                readOnly
-              />
-              ${tab !== 'add-expense' && html`
-                <button class="refresh-btn" onClick=${handleRefresh} disabled=${loading}>Refresh</button>
-              `}
-            </div>
-          </div>
-          ${tab !== 'add-expense' && html`
-          <div class="box">
-            <h2>Web App Dashboard <span class="version-inline">v1.1.20</span></h2>
-            ${error && html`<span class="error-msg">Error: ${error}</span>`}
-            ${loading && html`<p>Fetching data for ${month.replace('-', '')}...</p>`}
-            ${result && html`
-              <p><strong>Sheet Target:</strong> ${result.sheetName}</p>
-              ${tab === 'expenses' && html`
-                <select class="filter-select" value=${category} onChange=${(e) => setCategory(e.target.value)} disabled=${!result}>
-                  ${categories.map((c) => html`<option value=${c}>${c}</option>`)}
-                </select>
-              `}
-              ${tab === 'utang' && html`
-                <select class="filter-select" value=${utangFilter} onChange=${(e) => setUtangFilter(e.target.value)} disabled=${!result}>
-                  <option value="all">All</option>
-                  <option value="istri">#utangistri</option>
-                  <option value="suami">#utangsuami</option>
-                </select>
-              `}
-              ${tab === 'hashtag' && html`
-                <select class="filter-select" value=${hashtagFilter} onChange=${(e) => setHashtagFilter(e.target.value)} disabled=${!result}>
-                  <option value="All">All</option>
-                  ${hashtags.map((h) => html`<option value=${h}>${h}</option>`)}
-                </select>
-              `}
-              ${tab === 'expenses' && html`
-                <div class="category-sums">
-                  ${categorySums.map(([label, value]) => html`
-                    <div class="sum-item">
-                      <span class="label">${label}</span>
-                      <span class="value">${formatAmount(value)}</span>
-                    </div>
-                  `)}
-                </div>
-              `}
-              ${tab === 'utang' && html`
-                <div class="category-sums">
-                  ${utangSums.map(([label, value]) => html`
-                    <div class="sum-item">
-                      <span class="label">${label}</span>
-                      <span class="value">${formatAmount(value)}</span>
-                    </div>
-                  `)}
-                </div>
-              `}
-              ${tab === 'hashtag' && hashtagFilter !== 'All' && html`
-                <div class="category-sums">
-                  <div class="sum-item">
-                    <span class="label">${hashtagFilter}</span>
-                    <span class="value">${formatAmount(hashtagSum)}</span>
-                  </div>
-                </div>
-              `}
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr><th class="amount">Amount</th><th>Date</th><th>Description</th><th>Category</th></tr>
-                  </thead>
-                  <tbody>
-                    ${filteredRows.length === 0
-                      ? html`<tr><td colspan="4">No data</td></tr>`
-                      : filteredRows.map((r) => html`
-                          <tr>
-                            <td class=${`amount ${r.Amount < 0 ? 'neg' : r.Amount > 0 ? 'pos' : ''}`}>${formatAmount(r.Amount)}</td>
-                            <td>${r.Date}</td>
-                            <td>${r.Description}</td>
-                            <td>${cat(r)}</td>
-                          </tr>
-                        `)}
-                  </tbody>
-                </table>
-              </div>
+          </header>
+          <main class="page-content">
+            ${error && html`<div class="error-banner">${result ? 'Gagal memperbarui. Data tersimpan masih ditampilkan.' : error} <button class="btn btn-sm btn-outline-secondary ms-2" onClick=${() => load()}>Coba lagi</button></div>`}
+            ${(loading || refreshing) && html`<div class="status-line"><span class="spinner-border spinner-border-sm me-2"></span>${result ? 'Memperbarui data…' : 'Memuat data…'}</div>`}
+            ${tab !== 'add-expense' && cachedAt && result && html`<p class="meta m-0">Diperbarui ${new Date(cachedAt).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</p>`}
+            ${tab === 'expenses' && html`
+              ${result && html`<section class="summary"><span class="eyebrow">Pengeluaran ${monthToDate(month).toLocaleString('id-ID',{month:'long'})}</span><strong class="summary-value">${formatAmount(expenseTotal)}</strong><span class="meta">${result.rowLen} transaksi</span></section>`}
+              ${result && html`<section><div class="section-heading"><h2 class="section-title">Kategori</h2><button class="btn btn-sm btn-outline-secondary" onClick=${() => setShowCategories(!showCategories)}>${showCategories ? 'Tutup' : 'Rincian'}</button></div>${showCategories && html`<div class="category-list">${categorySums.map(([label,value]) => html`<div class="category-row"><span>${label}</span><strong>${formatAmount(Math.abs(value))}</strong></div>`)}</div>`}<select class="filter-select mt-3" value=${category} onChange=${e => setCategory(e.target.value)}>${categories.map(c => html`<option value=${c}>${c === 'All' ? 'Semua kategori' : c}</option>`)}</select></section>`}
             `}
-          </div>
-          `}
-          ${tab === 'add-expense' && html`
-            <div class="add-expense-view">
-              ${chatHistory.length === 0 && previewRows.length === 0
-                ? html`<div class="chat-empty-hint">Type expense like:<br/>-31k makan #ngantor #utangsuami<br/>-40k ikan #utangistri<br/>Then ✈ for preview.</div>`
-                : html`
-                  <div class="chat-history">
-                    ${chatHistory.map((b) => b.action === 'check-expenses'
-                  ? html`<div class="chat-bubble bot clickable" onClick=${() => selectTab('expenses')}>${b.text}</div>`
-                  : html`<div class=${`chat-bubble ${b.sender}`}>${b.text}</div>`
-                )}
-                  </div>
-                `
-              }
-              ${previewRows.length > 0 && html`
-                <div class="preview-wrap">
-                  <table>
-                    <thead><tr><th>Date</th><th>Amount</th><th>Cat</th><th>Utang</th></tr></thead>
-                    <tbody>
-                      ${previewRows.map((r, i) => html`
-                        <tr onClick=${() => openEditRow(i)}>
-                          <td>${r.date}</td>
-                          <td class=${`amount ${r.amount < 0 ? 'neg' : r.amount > 0 ? 'pos' : ''}`}>${formatRupiah(r.amount)}</td>
-                          <td>${r.categoryTag || '—'}</td>
-                          <td>${r.utangTag || '—'}</td>
-                        </tr>
-                      `)}
-                    </tbody>
-                  </table>
-                </div>
-                <div class="preview-actions">
-                  ${submitting && html`<span class="spinner"></span>`}
-                  <button class="submit-btn" disabled=${submitting} onClick=${handleSubmitToSheet}>Submit to sheet</button>
-                </div>
-              `}
-            </div>
-          `}
-          ${tab === 'expenses' && html`
-            <div class="fab-wrap">
-              <button class="fab" onClick=${() => selectTab('add-expense')}>+</button>
-            </div>
-          `}
-          ${tab !== 'add-expense' && html`
-          <div class="bottom-bar">
-            ${result && html`<span class="loaded-info">Loaded ${result.rowLen} | Showing ${filteredRows.length}</span>`}
-          </div>
-          `}
-          ${tab === 'add-expense' && html`
-            <div class="chatbox">
-              <textarea
-                ref=${chatInputRef}
-                placeholder="-31k makan #ngantor"
-                value=${chatInput}
-                onInput=${handleChatInput}
-              ></textarea>
-              <button class="plane-btn" onClick=${handlePlaneClick} disabled=${submitting}>✈</button>
-            </div>
-          `}
-          ${tagSuggest.open && html`
-            <div class="tag-suggest">
-              ${tagSuggest.list.map((t) => html`
-                <div class="tag-suggest-item" onMouseDown=${(e) => { e.preventDefault(); insertTagSuggestion(t); }}>${t}</div>
-              `)}
-            </div>
-          `}
-          ${toast && html`<div class="toast">${toast}</div>`}
-          ${editingRowIdx != null && html`
-            <div class="modal-backdrop" onClick=${closeEdit}>
-              <div class="edit-modal" onClick=${(e) => e.stopPropagation()}>
-                <button class="modal-close" onClick=${closeEdit}>×</button>
-                <h3>Edit Row ${editingRowIdx + 1}</h3>
-                <label class="field-label">Amount</label>
-                <input
-                  type="text"
-                  inputmode="numeric"
-                  value=${editForm.amountText}
-                  onInput=${(e) => {
-                    let clean = e.target.value.replace(/[^\d-]/g, '');
-                    const neg = clean.startsWith('-');
-                    clean = clean.replace(/-/g, '');
-                    if (neg) clean = '-' + clean;
-                    const n = parseFloat(clean);
-                    setEditForm({...editForm, amountText: clean, amount: isNaN(n) ? 0 : n});
-                  }}
-                />
-                <div class="amount-preview">${formatRupiah(editForm.amount)}</div>
-                <label class="field-label">Date</label>
-                <input
-                  type="date"
-                  value=${editForm.date}
-                  onInput=${(e) => setEditForm({...editForm, date: e.target.value})}
-                />
-                <label class="field-label">Description (no hashtags)</label>
-                <input
-                  type="text"
-                  value=${editForm.plainWords}
-                  onInput=${(e) => setEditForm({...editForm, plainWords: e.target.value.replace(/#[a-z]+/gi, '').trim()})}
-                />
-                <label class="field-label">Category tag</label>
-                <div class="radio-group">
-                  <label><input type="radio" name="cat-tag" value="" checked=${editForm.categoryTag === ''} onChange=${() => setEditForm({...editForm, categoryTag: ''})} /> no cat</label>
-                  ${CATEGORY_TAGS.map((t) => html`
-                    <label><input type="radio" name="cat-tag" value=${t} checked=${editForm.categoryTag === t} onChange=${() => setEditForm({...editForm, categoryTag: t})} /> ${t}</label>
-                  `)}
-                </div>
-                <label class="field-label">Utang tag</label>
-                <div class="radio-group">
-                  <label><input type="radio" name="utang-tag" value="" checked=${editForm.utangTag === ''} onChange=${() => setEditForm({...editForm, utangTag: ''})} /> not utang</label>
-                  ${UTANG_TAGS.map((t) => html`
-                    <label><input type="radio" name="utang-tag" value=${t} checked=${editForm.utangTag === t} onChange=${() => setEditForm({...editForm, utangTag: t})} /> ${t}</label>
-                  `)}
-                </div>
-                <div class="actions">
-                  <button class="btn-reset" onClick=${resetEditForm}>Reset</button>
-                  <button class="btn-save" onClick=${saveEdit}>Save</button>
-                </div>
-              </div>
-            </div>
-          `}
+            ${tab === 'utang' && result && html`
+              <section class="debt-list">${utangSums.map(([tag,value]) => html`<article class="debt-card"><div class="debt-top"><span class="debt-name">${tag === '#utangistri' ? 'Utang Istri' : 'Utang Suami'}</span><span class="meta">${tag}</span></div><div class="debt-balance ${value < 0 ? 'text-danger' : 'text-success'}">${formatAmount(value)}</div><div class="debt-status">${value < 0 ? 'Belum lunas' : value === 0 ? 'Lunas' : 'Saldo positif'}</div><div class="debt-actions"><button class="btn btn-primary" title=${tag === '#utangistri' ? 'Lunasi Utang Istri' : 'Lunasi Utang Suami'} disabled=${!!settlingTag} onClick=${() => settleDebt(tag)}><i class="bi bi-check2-circle me-2"></i>${settlingTag === tag ? 'Memproses…' : 'Lunasi'}</button></div></article>`)}</section>
+              <select class="filter-select" value=${utangFilter} onChange=${e => setUtangFilter(e.target.value)}><option value="all">Semua transaksi utang</option><option value="istri">Istri</option><option value="suami">Suami</option></select>
+            `}
+            ${tab === 'hashtag' && result && html`<select class="filter-select" value=${hashtagFilter} onChange=${e => setHashtagFilter(e.target.value)}><option value="All">Semua hashtag</option>${hashtags.map(h => html`<option value=${h}>${h}</option>`)}</select>${hashtagFilter !== 'All' && html`<section class="summary"><span class="eyebrow">Total ${hashtagFilter}</span><strong class="summary-value">${formatAmount(hashtagSum)}</strong></section>`}`}
+            ${tab !== 'add-expense' && result && html`
+              <section><p class="result-count">${filteredRows.length} dari ${result.rowLen} transaksi</p>${filteredRows.length ? html`<div class="transaction-list">${filteredRows.map((r,i) => transactionItem(r,i))}</div>` : html`<div class="empty-state"><strong>${tab === 'expenses' && category === 'All' && result.rowLen === 0 ? 'Belum ada transaksi bulan ini' : 'Tidak ada transaksi untuk filter ini'}</strong><p>${tab === 'expenses' && result.rowLen === 0 ? 'Catat pengeluaran pertama bulan ini.' : 'Coba ubah atau hapus filter.'}</p>${tab === 'expenses' && result.rowLen === 0 && html`<button class="btn btn-primary" onClick=${() => selectTab('add-expense')}>Tambah transaksi</button>`}</div>`}</section>
+              <details class="disclosure"><summary>Info data</summary><div class="disclosure-body">${result.sheetName} · v1.1.20 · Loaded ${result.rowLen} · Showing ${filteredRows.length}<br/>Snapshot ${cachedAt ? new Date(cachedAt).toLocaleString('id-ID') : 'belum tersimpan'}</div></details>
+            `}
+            ${!result && !loading && !error && tab !== 'add-expense' && html`<div class="empty-state">Menunggu data bulan ini…</div>`}
+            ${tab === 'add-expense' && html`
+              <section class="add-expense-view">
+                <p class="add-hint">Tulis satu transaksi per baris, lalu periksa sebelum disimpan.</p>
+                <div class="preset-bar"><button class="btn btn-outline-secondary" onClick=${() => setPresetDraft({id:'',name:'',text:chatInput})}><i class="bi bi-bookmark-plus me-2"></i>Simpan sebagai preset</button><div class="preset-row"><select class="form-select" value=${selectedPreset} onChange=${e => setSelectedPreset(e.target.value)}><option value="">Preset tersimpan (${presets.length})</option>${presets.map(p => html`<option value=${p.id}>${p.name}</option>`)}</select><button class="btn btn-outline-secondary" title="Pakai preset" disabled=${!selectedPreset} onClick=${applyPreset}>Pakai</button><button class="btn btn-outline-secondary" title="Edit preset" disabled=${!selectedPreset} onClick=${() => {const p=presets.find(x=>x.id===selectedPreset);if(p)setPresetDraft({...p});}}><i class="bi bi-pencil"></i></button></div></div>
+                ${presetDraft && html`<div class="preset-editor"><input class="form-control" placeholder="Nama preset" value=${presetDraft.name} onInput=${e=>setPresetDraft({...presetDraft,name:e.target.value})}/><textarea class="form-control" rows="3" placeholder="Template transaksi" value=${presetDraft.text} onInput=${e=>setPresetDraft({...presetDraft,text:e.target.value})}></textarea><div class="sheet-actions"><button class="btn btn-outline-secondary" onClick=${()=>setPresetDraft(null)}>Batal</button><button class="btn btn-primary" onClick=${savePresetDraft}>Simpan preset</button></div></div>`}
+                <textarea ref=${chatInputRef} class="expense-input" placeholder="-31k makan #ngantor\n-40k ikan #utangistri" value=${chatInput} onInput=${handleChatInput}></textarea><p class="add-hint">Contoh: -31k makan #ngantor</p>
+                <button class="btn btn-primary w-100" onClick=${handlePlaneClick} disabled=${submitting}><i class="bi bi-eye me-2"></i>Preview transaksi</button>
+                ${previewRows.length > 0 && html`<section><h2 class="section-title mb-2">Preview · ${previewRows.length} transaksi</h2><div class="preview-list">${previewRows.map((r,i)=>transactionItem(r,i,true))}</div><div class="preview-actions mt-3"><p class="add-hint">Tanggal saat ini hanya berlaku pada preview. Submit biasa memakai tanggal server.</p><button class="btn btn-primary w-100" disabled=${submitting} onClick=${handleSubmitToSheet}>${submitting ? 'Menyimpan…' : `Simpan ${previewRows.length} transaksi`}</button></div></section>`}
+                ${chatHistory.length > 0 && html`<details class="disclosure"><summary>Aktivitas sesi</summary><div class="chat-history mt-3">${chatHistory.map(b=>html`<div class="chat-bubble ${b.sender}">${b.text}</div>`)}</div><button class="btn btn-outline-secondary mt-2" onClick=${()=>selectTab('expenses')}>Lihat transaksi</button></details>`}
+              </section>
+            `}
+          </main>
+          <nav class="bottom-nav">${[['expenses','bi-receipt','Transaksi'],['utang','bi-arrow-left-right','Utang'],['hashtag','bi-hash','Tag'],['add-expense','bi-plus-lg','Tambah']].map(([id,icon,label])=>html`<button class=${`nav-button ${tab===id?'active':''} ${id==='add-expense'?'add':''}`} onClick=${()=>selectTab(id)}><i class=${`bi ${icon}`}></i><span>${label}</span></button>`)}</nav>
+          ${tagSuggest.open && html`<div class="tag-suggest">${tagSuggest.list.map(t=>html`<div class="tag-suggest-item" onMouseDown=${e=>{e.preventDefault();insertTagSuggestion(t);}}>${t}</div>`)}</div>`}
+          ${toast && html`<div class="ev-toast">${toast}</div>`}
+          ${settlement && html`<div class="ev-overlay" onClick=${() => setSettlement(null)}><section class="ev-sheet" onClick=${e => e.stopPropagation()}><div class="section-heading"><h2>Konfirmasi pelunasan</h2><button class="icon-button" title="Tutup" onClick=${() => setSettlement(null)}><i class="bi bi-x-lg"></i></button></div><p class="my-3">Lunasi ${settlement.tag} sebesar <strong>${formatAmount(settlement.amount)}</strong>?</p><p class="meta">Dicatat ke ${settlement.sheetName} dengan tanggal pembayaran hari ini.</p><div class="sheet-actions"><button class="btn btn-outline-secondary" disabled=${!!settlingTag} onClick=${() => setSettlement(null)}>Batal</button><button class="btn btn-primary" disabled=${!!settlingTag} onClick=${confirmDebtSettlement}>${settlingTag ? 'Mencatat…' : 'Ya, catat pelunasan'}</button></div></section></div>`}
+          ${editingRowIdx != null && html`<div class="ev-overlay" onClick=${closeEdit}><div class="ev-sheet" onClick=${e=>e.stopPropagation()}><button class="icon-button ms-auto" title="Tutup" onClick=${closeEdit}><i class="bi bi-x-lg"></i></button><h2>Edit transaksi ${editingRowIdx+1}</h2><label class="form-label mt-3">Nominal</label><input type="text" inputmode="numeric" value=${editForm.amountText} onInput=${e=>{let clean=e.target.value.replace(/[^\d-]/g,'');const neg=clean.startsWith('-');clean=clean.replace(/-/g,'');if(neg)clean='-'+clean;const n=parseFloat(clean);setEditForm({...editForm,amountText:clean,amount:isNaN(n)?0:n});}}/><div class="amount-preview">${formatRupiah(editForm.amount)}</div><label class="form-label mt-2">Tanggal</label><input type="date" value=${editForm.date} onInput=${e=>setEditForm({...editForm,date:e.target.value})}/><label class="form-label mt-2">Deskripsi</label><input type="text" value=${editForm.plainWords} onInput=${e=>setEditForm({...editForm,plainWords:e.target.value.replace(/#[a-z]+/gi,'').trim()})}/><label class="form-label mt-2">Kategori</label><div class="radio-group">${['',...CATEGORY_TAGS].map(t=>html`<label><input type="radio" name="cat-tag" value=${t} checked=${editForm.categoryTag===t} onChange=${()=>setEditForm({...editForm,categoryTag:t})}/>${t||'Tanpa kategori'}</label>`)}</div><label class="form-label mt-2">Tag utang</label><div class="radio-group">${['',...UTANG_TAGS].map(t=>html`<label><input type="radio" name="utang-tag" value=${t} checked=${editForm.utangTag===t} onChange=${()=>setEditForm({...editForm,utangTag:t})}/>${t||'Tanpa utang'}</label>`)}</div><div class="sheet-actions"><button class="btn btn-outline-secondary" onClick=${resetEditForm}>Reset</button><button class="btn btn-primary" onClick=${saveEdit}>Simpan</button></div></div></div>`}
+          ${monthPickerOpen && html`<div class="month-picker-backdrop" onClick=${() => setMonthPickerOpen(false)}><section class="month-picker" onClick=${e => e.stopPropagation()}><div class="month-picker-heading"><button class="month-picker-arrow" title="Tahun sebelumnya" onClick=${() => setPickerYear(pickerYear - 1)}><i class="bi bi-chevron-left"></i></button><strong class="month-picker-year">${pickerYear}</strong><button class="month-picker-arrow" title="Tahun berikutnya" onClick=${() => setPickerYear(pickerYear + 1)}><i class="bi bi-chevron-right"></i></button></div><div class="month-grid">${Array.from({length:12},(_,i)=>new Intl.DateTimeFormat('id-ID',{month:'short'}).format(new Date(pickerYear,i,1))).map((label,i)=>html`<button class=${`month-option ${month === `${pickerYear}-${String(i+1).padStart(2,'0')}` ? 'selected' : ''}`} onClick=${() => {const selectedMonth = `${pickerYear}-${String(i+1).padStart(2,'0')}`;setMonth(selectedMonth);setMonthPickerOpen(false);load(selectedMonth);}}>${label}</button>`)}</div><div class="month-picker-footer"><button class="btn btn-outline-secondary" onClick=${() => setMonthPickerOpen(false)}>Batal</button></div></section></div>`}
         `;
       }
 

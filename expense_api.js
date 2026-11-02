@@ -52,6 +52,66 @@ function getSheetRows(monthYear, sheetId="") {
   return resp
 }
 
+function settleDebt(monthYear, tag, confirmedAmount) {
+  const validTags = ['#utangistri', '#utangsuami'];
+  if (typeof monthYear !== 'string' || !/^\d{4}(0[1-9]|1[0-2])$/.test(monthYear)) {
+    return { success: false, error: 'Bulan tujuan tidak valid.' };
+  }
+  if (!validTags.includes(tag)) {
+    return { success: false, error: 'Tag utang tidak valid.' };
+  }
+  if (typeof confirmedAmount !== 'number' || !Number.isFinite(confirmedAmount) || confirmedAmount <= 0) {
+    return { success: false, error: 'Nominal konfirmasi tidak valid.' };
+  }
+
+  const year = monthYear.substring(0, 4);
+  const monthIndex = Number(monthYear.substring(4, 6)) - 1;
+  const sheetName = `${SHEET_CONFIG.monthlyExpensePrefix} ${SHEET_CONFIG.monthNames[monthIndex]} ${year}`;
+  const monthNamesId = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
+  const lock = LockService.getScriptLock();
+
+  if (!lock.tryLock(10000)) {
+    return { success: false, error: 'Aksi lain sedang diproses. Muat ulang saldo lalu coba lagi.' };
+  }
+
+  try {
+    const current = getSheetRows(monthYear, EXPENSE_SHEET_ID);
+    if (!current.success) {
+      return { success: false, error: current.error || `Sheet '${sheetName}' tidak dapat dibaca.` };
+    }
+
+    const balance = current.rows.reduce((sum, row) => {
+      return String(row.Description || '').toLowerCase().includes(tag) ? sum + row.Amount : sum;
+    }, 0);
+
+    if (balance >= 0) {
+      return { success: false, error: 'Utang ini sudah lunas atau tidak memiliki saldo terutang.', conflict: true };
+    }
+    if (Math.abs(balance) !== confirmedAmount) {
+      return { success: false, error: 'Saldo berubah sejak konfirmasi. Muat ulang dan konfirmasi nominal terbaru.', conflict: true, balance };
+    }
+
+    const spreadsheet = SpreadsheetApp.openById(EXPENSE_SHEET_ID);
+    const sheet = spreadsheet.getSheetByName(sheetName);
+    if (!sheet) {
+      return { success: false, error: `Sheet '${sheetName}' tidak ditemukan.` };
+    }
+
+    const amount = Math.abs(balance);
+    const paymentDate = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    const description = `bayar ${tag} bulan ${monthNamesId[monthIndex]} ${year}`;
+    sheet.appendRow([paymentDate, amount, description, '']);
+    SpreadsheetApp.flush();
+
+    return { success: true, monthYear, sheetName, tag, amount, paymentDate, description };
+  } catch (e) {
+    Logger.log('settleDebt error: ' + e.toString());
+    return { success: false, error: e.message || String(e) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 /**
  * Standardizes the JSON output with CORS support
  */

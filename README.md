@@ -3,16 +3,19 @@
 A mobile‑first expense dashboard served as an **Apps Script Web App**, built with **Preact** + **HTM** (no build step) and persisted in Google Sheets.
 
 ## Features
-- Three tabs: **Expenses**, **Utang** (debts), **Hashtag** summaries.
-- Month selector pill (top‑right) with native month picker; auto‑fetches on change.
-- Per‑category / per‑hashtag / per‑utang‑type sum chips.
-- Sticky **Amount** column in a horizontally scrollable table.
-- Dark theme, safe‑area aware, optimised for iPhone‑class screens.
-- Auto‑refresh, no client caching (Apps Script `addMetaTag('viewport')` + cache‑bust arg).
+- Four views: **Transaksi**, **Utang**, **Tag**, and **Tambah pengeluaran**.
+- Month and year picker with automatic loading, refresh, inline loading, and cached snapshots.
+- Monthly expense summary, category breakdown, category/hashtag/debt filters, and a narrow transaction list that shows amount, date, description, and category.
+- Dark theme by default with a saved Light/Dark switch; phone layout stays centered at up to 390px on wide screens.
+- Month-scoped localStorage cache displays the last snapshot while fresh rows load in the background.
+- Add Expense supports hashtag suggestions, explicit preview/edit/submit, and locally saved text presets. Applying a preset never submits it.
+- Utang balances use the selected month. A confirmation sheet records a balancing row in that month after rechecking the fresh balance; no bank transfer occurs.
 
 ## Tech stack
 - **Apps Script** (server: `doGet`, `getDevSheet`, `getSheetRows`)
 - **Preact 10** + **HTM** (client, loaded via import map from esm.sh)
+- **Bootstrap 5.3 CSS** + **Bootstrap Icons 1.13.2** from HTTPS CDN; custom CSS tokens and no Bootstrap JavaScript runtime
+- **Flatpickr 4.6.13** for month selection
 - **clasp** for push / version / deploy
 - **Node script** (`scripts/deploy-webapp.mjs`) to create a version and update the web‑app deployment via the Apps Script API
 
@@ -36,6 +39,15 @@ npm run deploy           # creates version, updates web‑app, pushes to GitHub
 - `config.js` — sheet ID, version, telegram keys, webhook URL.
 - `expense_api.js` — server entry points.
 - `Index.html` — single‑page client (Preact + HTM, import map, inline styles).
+- `scripts/test-settle-debt.mjs` — dependency-free Apps Script stub check for debt settlement logic (`bun scripts/test-settle-debt.mjs`).
+
+## Local preview and browser storage
+
+The local preview uses `mock/sample_row.json`; mock submissions and debt settlements do not write to Google Sheets. Mock settlement changes are held in the browser session only.
+
+The app stores month-scoped transaction snapshots, theme preference, and Add Expense presets in localStorage for the current browser origin. Clearing site storage removes those snapshots and presets.
+
+Debt settlement targets the sheet for the month selected in **Utang**. It adds a positive balancing row with the actual payment date and a description containing the debt month and year. It does not move money between bank accounts.
 
 ## Versioning
 Bump `APP_VERSION` in `config.js` and the inline `<span class="version-inline">` in `Index.html` before any deploy.
