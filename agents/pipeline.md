@@ -34,10 +34,10 @@ npm run deploy
 3. Loads OAuth creds from `~/.clasprc.json` (`tokens.default`).
 4. `script.projects.deployments.list` → find the deployment whose
    `deploymentId === EXPECTED_DEPLOYMENT_ID` (see §4). Throws if not found.
-5. If current `versionNumber === LOCKED_VERSION` (9): no-op, just logs and opens URL.
+5. If current `versionNumber === LOCKED_VERSION` (23): no-op, just logs and opens URL.
 6. Else: `script.projects.deployments.update` with body
-   `{ deploymentConfig: { versionNumber: LOCKED_VERSION, description: "pinned to v9 (...)" } }`.
-   This snaps the pinned deployment back to v9, regardless of what newer versions exist.
+   `{ deploymentConfig: { versionNumber: LOCKED_VERSION, description: "pinned to v23 (...)" } }`.
+   This snaps the pinned deployment back to v23, regardless of what newer versions exist.
 7. Logs deployment state and **web app URL**.
 8. `spawn('open', [url])` — opens the URL in the default browser (macOS).
 
@@ -76,8 +76,8 @@ differently per branch.
 
 **Production URL (frozen on `main`):**
 - `EXPECTED_DEPLOYMENT_ID` is hardcoded at the top of `scripts/deploy-webapp.mjs`
-- `LOCKED_VERSION = 9` is the version the main branch is pinned to
-- On `main`, the script snaps the deployment back to v9 regardless of newer
+- `LOCKED_VERSION = 23` is the version the main branch is pinned to
+- On `main`, the script snaps the deployment back to v23 regardless of newer
   versions; it never creates a new version
 - The public URL is preserved across every `main` deploy
 - If the pinned deployment is missing, the script throws. It **never** silently

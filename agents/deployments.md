@@ -5,6 +5,6 @@ pipeline (`scripts/deploy-webapp.mjs`); update when a new deployment is created.
 
 | branch | deploymentId | version | description | url |
 |---|---|---|---|---|
-| `main` | `AKfycbwgMUrixaicNVmbz7-jjc9vGHC6Ywu6sqTHWxcZi3-R607pPB_k1lgsn30rnidYjU92` | 18 (pinned) | pinned to v18 (1.1.15) | https://script.google.com/macros/s/AKfycbwgMUrixaicNVmbz7-jjc9vGHC6Ywu6sqTHWxcZi3-R607pPB_k1lgsn30rnidYjU92/exec |
+| `main` | `AKfycbwgMUrixaicNVmbz7-jjc9vGHC6Ywu6sqTHWxcZi3-R607pPB_k1lgsn30rnidYjU92` | 23 (pinned) | pinned to v23 (1.1.21) | https://script.google.com/macros/s/AKfycbwgMUrixaicNVmbz7-jjc9vGHC6Ywu6sqTHWxcZi3-R607pPB_k1lgsn30rnidYjU92/exec |
 | `feat/bump-version` | `AKfycby3tocRBhNfFMlcB8DBBz-wUzrEEDeX3L2mjwzZvcVWflLIbCplRNdYiSRIzjwjOM4f` | 18 | 1.1.15 (feat/bump-version) | https://script.google.com/macros/s/AKfycby3tocRBhNfFMlcB8DBBz-wUzrEEDeX3L2mjwzZvcVWflLIbCplRNdYiSRIzjwjOM4f/exec |
 | `feature/refactor-js` | `AKfycbxwsR4ZGsJ1TPF2c0Lk9pfWaWa_kJr_faFpLroz_3ZHJPkcxTM7xqNTW75SWKo0ur0I` | 23 | 1.1.21 (feature/refactor-js) | https://script.google.com/macros/s/AKfycbxwsR4ZGsJ1TPF2c0Lk9pfWaWa_kJr_faFpLroz_3ZHJPkcxTM7xqNTW75SWKo0ur0I/exec |

@@ -6,7 +6,7 @@ import { google } from 'googleapis';
 // 0. PINNED DEPLOYMENT (main branch only) — public URL preserved.
 const EXPECTED_DEPLOYMENT_ID = 'AKfycbwgMUrixaicNVmbz7-jjc9vGHC6Ywu6sqTHWxcZi3-R607pPB_k1lgsn30rnidYjU92';
 // Version the main branch is locked to. Non-main branches create fresh versions.
-const LOCKED_VERSION = 22;
+const LOCKED_VERSION = 23;
 
 // 1. Read version from config.js
 const configSrc = readFileSync('config.js', 'utf8');
@@ -40,7 +40,7 @@ const isMain = branch === 'main';
 console.log(`Branch: ${branch}`);
 
 if (isMain) {
-  // MAIN: lock pinned deployment to v9, never create a new version
+  // MAIN: lock pinned deployment to v23, never create a new version
   const list = await script.projects.deployments.list({ scriptId });
   const webDeploy = (list.data.deployments || []).find(
     (d) => d.deploymentId === EXPECTED_DEPLOYMENT_ID,
