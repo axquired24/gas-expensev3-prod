@@ -94,7 +94,7 @@ function doPost(e) {
         const parsedValues = formatMsg(messageText)
         const sheetRows = prepareForSheetRows(parsedValues, message.date, photoFileId)
         const sheetMonth = timestamp = Utilities.formatDate(new Date(message.date * 1000), Session.getScriptTimeZone(), 'MMM yyyy');
-        const sheetName = "Cashbot " + sheetMonth;
+        const sheetName = `${SHEET_CONFIG.monthlyExpensePrefix} ${sheetMonth}`;
 
         sheetRows.forEach(row => {
           appendRowToSheet(sheetName, row, EXPENSE_LOG_HEADERS);

@@ -1,5 +1,14 @@
 // Sheet Configuration
-const CHAT_HISTORY_SHEET_NAME = 'Chat History';
+const SHEET_CONFIG = {
+  chatHistoryName: 'Chat History',
+  expenseSheetId: '1-TnWsmsM9XAQpaCWIfR5RhezwgVPpeozz42OMYaKmCM',
+  monthlyExpensePrefix: 'Cashbot',
+  templateName: 'Cashbot Template',
+  expenseDataStartRow: 16,
+  monthNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+};
+
+const CHAT_HISTORY_SHEET_NAME = SHEET_CONFIG.chatHistoryName;
 const CHAT_HISTORY_HEADERS = ['Update ID', 'Timestamp', 'Sender', 'Topic', 'Group', 'Text'];
 
 const CONFIG_KEY = {
@@ -9,8 +18,33 @@ const CONFIG_KEY = {
   TELEGRAM_API_URL: "telegram_api_url"
 }
 
-// Google Sheet ID that holds the monthly expense tabs
-const EXPENSE_SHEET_ID = '1-TnWsmsM9XAQpaCWIfR5RhezwgVPpeozz42OMYaKmCM';
+// Categories and tags used to classify expense descriptions.
+const EXPENSE_CATEGORY_CONFIG = {
+  categories: {
+    BelanjaSerumah: '-Belanja Serumah',
+    Hiburan: '-Hiburan',
+    Bayi: '-Bayi',
+    Gift: '-Gift',
+    TabunganRumah: '-Tabungan Rumah',
+    BukanBulanan: '-Bukan Bulanan',
+    Ngantor: '-Ngantor',
+    Nocat: ''
+  },
+  tagRules: [
+    { tag: '#hiburan', category: 'Hiburan' },
+    { tag: '#hamil', category: 'Hiburan' },
+    { tag: '#pio', category: 'Bayi' },
+    { tag: '#bayi', category: 'Bayi' },
+    { tag: '#gift', category: 'Gift' },
+    { tag: '#rumah', category: 'TabunganRumah' },
+    { tag: '#bukanbulanan', category: 'BukanBulanan' },
+    { tag: '#ngantor', category: 'Ngantor' },
+    { tag: '#nocat', category: 'Nocat' }
+  ]
+};
+
+// Google Sheet ID that holds the monthly expense tabs.
+const EXPENSE_SHEET_ID = SHEET_CONFIG.expenseSheetId;
 
 // App Version
 const APP_VERSION = '1.1.20'; // New variable for the application version

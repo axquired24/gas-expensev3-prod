@@ -33,12 +33,9 @@ function getSheetRows(monthYear, sheetId="") {
   const year = monthYear.substring(0, 4); // "2026"
   const monthIndex = parseInt(monthYear.substring(4, 6), 10) - 1; // 2 (representing March)
 
-  // Array of short month names matching your naming convention
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  
   // Validate monthIndex falls within 0-11 range
-  if (monthIndex >= 0 && monthIndex <= 11) {
-    resp.sheetName = `Cashbot ${months[monthIndex]} ${year}`; // Compiles to "Cashbot Mar 2026"
+  if (monthIndex >= 0 && monthIndex < SHEET_CONFIG.monthNames.length) {
+    resp.sheetName = `${SHEET_CONFIG.monthlyExpensePrefix} ${SHEET_CONFIG.monthNames[monthIndex] || ''} ${year}`;
   } else {
     resp.error = "Month Index not found: " + monthIndex
   }
@@ -91,7 +88,7 @@ function handleSubmitFromUIChat(chatText) {
       Session.getScriptTimeZone(),
       'MMM yyyy'
     );
-    const sheetName = "Cashbot " + sheetMonth;
+    const sheetName = `${SHEET_CONFIG.monthlyExpensePrefix} ${sheetMonth}`;
     sheetRows.forEach(row => appendRowToSheet(sheetName, row, EXPENSE_LOG_HEADERS));
     const reply = "(text) " + generateChatSummary(parsedValues)
       + "\n\nGoogle Sheet: " + sheetRows.length + " row(s) added.";

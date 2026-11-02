@@ -1,5 +1,4 @@
 const EXPENSE_LOG_HEADERS = ['Date', 'Amount', 'Description', 'Category'];
-const templateSheetName = "Cashbot Template";
 
 // --- GOOGLE SHEET HELPER FUNCTIONS ---
 
@@ -10,6 +9,7 @@ const templateSheetName = "Cashbot Template";
  * @param {Array<any>} rowData An array of data to append as a new row.
  */
 function appendRowToSheet(sheetName, rowData, defaultHeaders = CHAT_HISTORY_HEADERS) {
+    const templateSheetName = SHEET_CONFIG.templateName;
   try {
     const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
     let sheet = spreadsheet.getSheetByName(sheetName);
@@ -49,7 +49,7 @@ function appendRowToSheet(sheetName, rowData, defaultHeaders = CHAT_HISTORY_HEAD
  * Core function modified to accept sheetName as a parameter.
  */
 function getSheetDataAsJson(sheetName, sheetId="") {
-  const startRow = 16;
+  const startRow = SHEET_CONFIG.expenseDataStartRow;
   let ss;
   if(sheetId) {
     ss = SpreadsheetApp.openById(sheetId)
