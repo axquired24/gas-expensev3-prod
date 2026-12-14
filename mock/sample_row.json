@@ -2,7 +2,7 @@
   "success": true,
   "error": "",
   "sheetName": "Cashbot Jan 2026",
-  "rowLen": 20,
+  "rowLen": 31,
   "rows": [
     {
       "Date": "2026-01-01",
@@ -123,6 +123,72 @@
       "Amount": -300,
       "Description": "IDM KTG PLSTK 1W BSR",
       "Category": "-Belanja Serumah"
+    },
+    {
+      "Date": "2026-01-05",
+      "Amount": -45000,
+      "Description": "makan siang kantor #ngantor",
+      "Category": "-Ngantor"
+    },
+    {
+      "Date": "2026-01-05",
+      "Amount": -12000,
+      "Description": "parkir #bukanbulanan",
+      "Category": "-Bukan Bulanan"
+    },
+    {
+      "Date": "2026-01-07",
+      "Amount": -85000,
+      "Description": "belanja sayur pasar",
+      "Category": "-Belanja Serumah"
+    },
+    {
+      "Date": "2026-01-07",
+      "Amount": -30000,
+      "Description": "susu pio #pio",
+      "Category": "-Bayi"
+    },
+    {
+      "Date": "2026-01-10",
+      "Amount": -150000,
+      "Description": "servis motor #bukanbulanan",
+      "Category": "-Bukan Bulanan"
+    },
+    {
+      "Date": "2026-01-10",
+      "Amount": -25000,
+      "Description": "nonton #hiburan",
+      "Category": "-Hiburan"
+    },
+    {
+      "Date": "2026-01-12",
+      "Amount": -60000,
+      "Description": "galon + gas",
+      "Category": "-Belanja Serumah"
+    },
+    {
+      "Date": "2026-01-12",
+      "Amount": -18000,
+      "Description": "kopi ngantor #ngantor",
+      "Category": "-Ngantor"
+    },
+    {
+      "Date": "2026-01-14",
+      "Amount": -35000,
+      "Description": "makan siang #ngantor",
+      "Category": "-Ngantor"
+    },
+    {
+      "Date": "2026-01-14",
+      "Amount": -22000,
+      "Description": "belanja dapur",
+      "Category": "-Belanja Serumah"
+    },
+    {
+      "Date": "2026-01-14",
+      "Amount": -9000,
+      "Description": "jajan pio #pio #gift",
+      "Category": "-Gift"
     }
   ]
 }
