@@ -14,6 +14,7 @@
       .transaction-list{display:grid}.transaction{padding:16px 0;border-bottom:1px solid var(--line);min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;-webkit-overflow-scrolling:touch}.transaction::-webkit-scrollbar{height:4px}.transaction::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}.transaction:first-child{padding-top:8px}.transaction-description{white-space:nowrap;flex:0 0 auto}.transaction-top{width:max-content;min-width:100%;flex-wrap:nowrap}.transaction-amount{white-space:nowrap;flex:0 0 auto;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.transaction-amount.neg{color:var(--negative)}.transaction-amount.pos{color:var(--positive)}.transaction-meta{width:max-content;min-width:100%;justify-content:flex-start;flex-wrap:nowrap;white-space:nowrap;margin-top:7px}.status-line,.error-banner,.empty-state{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:14px}.error-banner{border-color:color-mix(in srgb,var(--negative) 45%,var(--line));color:var(--negative)}.empty-state{text-align:center;padding:28px 18px}.empty-state p{color:var(--muted);margin:6px 0 14px}
       .disclosure{border-top:1px solid var(--line);padding-top:12px}.disclosure summary{cursor:pointer;color:var(--muted);font-size:13px}.disclosure-body{padding-top:10px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
       .filter-select,.form-control,.form-select{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--raised);color:var(--ink)}.filter-select{width:100%;padding:0 14px}.form-control:focus,.form-select:focus,.month-pill:focus{background:var(--raised);color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+      .daily-card summary{list-style:none;cursor:pointer;gap:8px}.daily-card summary::-webkit-details-marker{display:none}
       .debt-list{display:grid;gap:12px}.debt-card{padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}.debt-name{font-size:15px;font-weight:700}.debt-balance{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums;margin:12px 0 4px}.debt-status{font-size:13px;color:var(--muted)}.debt-actions{display:flex;justify-content:flex-end;margin-top:12px}.btn-primary{--bs-btn-bg:var(--action);--bs-btn-border-color:var(--action);--bs-btn-hover-bg:var(--action);--bs-btn-hover-border-color:var(--action);min-height:46px;border-radius:12px;font-weight:650}.btn-outline-secondary{--bs-btn-color:var(--ink);--bs-btn-border-color:var(--line);--bs-btn-hover-color:var(--ink);--bs-btn-hover-bg:var(--raised);--bs-btn-hover-border-color:var(--line);min-height:44px;border-radius:12px}
       .bottom-nav{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,390px);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}.nav-button{min-width:0;min-height:56px;border:0;border-radius:14px;background:transparent;color:var(--muted);display:grid;align-content:center;justify-items:center;gap:3px;font-size:11px}.nav-button i{font-size:19px;line-height:1}.nav-button.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:700}.nav-button.add{color:#fff;background:var(--action)}
       .add-expense-view{display:grid;gap:16px}.add-hint{color:var(--muted);font-size:13px;margin:0}.expense-input{width:100%;min-height:132px;resize:vertical;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font-size:16px}.preset-bar{display:flex;justify-content:space-between;align-items:center;gap:8px}.preset-row{display:flex;gap:8px;align-items:center}.preset-editor{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.preview-list{display:grid;gap:8px}.preview-item{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.preview-item .transaction-top{cursor:pointer}.preview-actions{display:grid;gap:8px}.chat-history{display:grid;gap:8px}.chat-bubble{padding:10px 12px;border-radius:14px;background:var(--surface);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.chat-bubble.user{background:var(--raised)}.chat-bubble.clickable{color:var(--accent);cursor:pointer}
@@ -527,7 +528,23 @@
         const formatAmount = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 
         const expenseTotal = result ? Math.abs(result.rows.reduce((sum, row) => sum + (row.Amount < 0 ? row.Amount : 0), 0)) : 0;
-        const pageLabels = { expenses: 'Transaksi', utang: 'Utang', hashtag: 'Tag', 'add-expense': 'Tambah pengeluaran' };
+        const dailySums = result
+          ? Object.entries(result.rows.reduce((acc, r) => {
+              const d = r.Date || '';
+              acc[d] = acc[d] || { total: 0, rows: [] };
+              if (r.Amount < 0) acc[d].total += r.Amount;
+              acc[d].rows.push(r);
+              return acc;
+            }, {})).sort((a, b) => b[0].localeCompare(a[0]))
+          : [];
+        const todayKey = todayGMT7();
+        const todayRows = result ? result.rows.filter((r) => r.Date === todayKey) : [];
+        const todayTotal = Math.abs(todayRows.reduce((s, r) => s + (r.Amount < 0 ? r.Amount : 0), 0));
+        const formatDailyDate = (d) => {
+          const dt = new Date(d + 'T00:00:00');
+          return isNaN(dt) ? d : dt.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+        };
+        const pageLabels = { expenses: 'Transaksi', utang: 'Utang', hashtag: 'Tag', daily: 'Daily', 'add-expense': 'Tambah pengeluaran' };
         const transactionItem = (row, i, draft = false) => html`
           <article class="transaction ${draft ? 'preview-item' : ''}" key=${`${row.Date || row.date}-${i}`} onClick=${draft ? () => openEditRow(i) : undefined}>
             <div class="transaction-top"><span class="transaction-description">${draft ? row.desc : row.Description}</span><span class=${`transaction-amount ${draft ? row.amount < 0 ? 'neg' : row.amount > 0 ? 'pos' : '' : row.Amount < 0 ? 'neg' : row.Amount > 0 ? 'pos' : ''}`}>${draft ? formatRupiah(row.amount) : formatAmount(row.Amount)}</span></div>
@@ -549,11 +566,28 @@
             ${tab !== 'add-expense' && cachedAt && result && html`<p class="meta m-0">Diperbarui ${new Date(cachedAt).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</p>`}
             ${tab === 'expenses' && html`
               ${result && html`<section class="summary"><span class="eyebrow">Pengeluaran ${monthToDate(month).toLocaleString('id-ID',{month:'long'})}</span><strong class="summary-value">${formatAmount(expenseTotal)}</strong><span class="meta">${result.rowLen} transaksi</span></section>`}
+              ${result && html`<section class="summary"><span class="eyebrow">Pengeluaran hari ini</span><strong class="summary-value">${formatAmount(todayTotal)}</strong><span class="meta">${todayRows.length} transaksi</span><button class="btn btn-link p-0 mt-2 d-block meta text-decoration-none" onClick=${() => selectTab('daily')}>Lihat Daily Transaksi</button></section>`}
               ${result && html`<section><div class="section-heading"><h2 class="section-title">Kategori</h2><button class="btn btn-sm btn-outline-secondary" onClick=${() => setShowCategories(!showCategories)}>${showCategories ? 'Tutup' : 'Rincian'}</button></div>${showCategories && html`<div class="category-list">${categorySums.map(([label,value]) => html`<div class="category-row"><span>${label}</span><strong>${formatAmount(Math.abs(value))}</strong></div>`)}</div>`}<select class="filter-select mt-3" value=${category} onChange=${e => setCategory(e.target.value)}>${categories.map(c => html`<option value=${c}>${c === 'All' ? 'Semua kategori' : c}</option>`)}</select></section>`}
             `}
             ${tab === 'utang' && result && html`
               <section class="debt-list">${utangSums.map(([tag,value]) => html`<article class="debt-card"><div class="debt-top"><span class="debt-name">${tag === '#utangistri' ? 'Utang Istri' : 'Utang Suami'}</span><span class="meta">${tag}</span></div><div class="debt-balance ${value < 0 ? 'text-danger' : 'text-success'}">${formatAmount(value)}</div><div class="debt-status">${value < 0 ? 'Belum lunas' : value === 0 ? 'Lunas' : 'Saldo positif'}</div><div class="debt-actions"><button class="btn btn-primary" title=${tag === '#utangistri' ? 'Lunasi Utang Istri' : 'Lunasi Utang Suami'} disabled=${!!settlingTag} onClick=${() => settleDebt(tag)}><i class="bi bi-check2-circle me-2"></i>${settlingTag === tag ? 'Memproses…' : 'Lunasi'}</button></div></article>`)}</section>
               <select class="filter-select" value=${utangFilter} onChange=${e => setUtangFilter(e.target.value)}><option value="all">Semua transaksi utang</option><option value="istri">Istri</option><option value="suami">Suami</option></select>
+            `}
+            ${tab === 'daily' && result && html`
+              <section class="debt-list">
+                ${dailySums.length ? dailySums.map(([date, d]) => html`
+                  <details class="debt-card daily-card">
+                    <summary class="debt-top"><span class="debt-name">${formatDailyDate(date)}</span><span class="debt-balance m-0">${formatAmount(Math.abs(d.total))}</span></summary>
+                    <div class="transaction-list mt-3">
+                      ${d.rows.map((r, i) => html`
+                        <article class="transaction" key=${`${date}-${i}`}>
+                          <div class="transaction-top"><span class="transaction-description">${r.Description}</span><span class=${`transaction-amount ${r.Amount < 0 ? 'neg' : r.Amount > 0 ? 'pos' : ''}`}>${formatAmount(r.Amount)}</span></div>
+                          <div class="transaction-meta"><span>${cat(r)}</span></div>
+                        </article>`)}
+                    </div>
+                  </details>`)
+                  : html`<div class="empty-state"><strong>Belum ada transaksi bulan ini</strong><p>Transaksi yang dicatat akan muncul di sini.</p></div>`}
+              </section>
             `}
             ${tab === 'hashtag' && result && html`<select class="filter-select" value=${hashtagFilter} onChange=${e => setHashtagFilter(e.target.value)}><option value="All">Semua hashtag</option>${hashtags.map(h => html`<option value=${h}>${h}</option>`)}</select>${hashtagFilter !== 'All' && html`<section class="summary"><span class="eyebrow">Total ${hashtagFilter}</span><strong class="summary-value">${formatAmount(hashtagSum)}</strong></section>`}`}
             ${tab !== 'add-expense' && result && html`
@@ -573,7 +607,7 @@
               </section>
             `}
           </main>
-          <nav class="bottom-nav">${[['expenses','bi-receipt','Transaksi'],['utang','bi-arrow-left-right','Utang'],['hashtag','bi-hash','Tag'],['add-expense','bi-plus-lg','Tambah']].map(([id,icon,label])=>html`<button class=${`nav-button ${tab===id?'active':''} ${id==='add-expense'?'add':''}`} onClick=${()=>selectTab(id)}><i class=${`bi ${icon}`}></i><span>${label}</span></button>`)}</nav>
+          <nav class="bottom-nav">${[['expenses','bi-receipt','Transaksi'],['utang','bi-arrow-left-right','Utang'],['daily','bi-calendar-day','Daily'],['add-expense','bi-plus-lg','Tambah']].map(([id,icon,label])=>html`<button class=${`nav-button ${tab===id?'active':''} ${id==='add-expense'?'add':''}`} onClick=${()=>selectTab(id)}><i class=${`bi ${icon}`}></i><span>${label}</span></button>`)}</nav>
           ${tagSuggest.open && html`<div class="tag-suggest">${tagSuggest.list.map(t=>html`<div class="tag-suggest-item" onMouseDown=${e=>{e.preventDefault();insertTagSuggestion(t);}}>${t}</div>`)}</div>`}
           ${toast && html`<div class="ev-toast">${toast}</div>`}
           ${settlement && html`<div class="ev-overlay" onClick=${() => setSettlement(null)}><section class="ev-sheet" onClick=${e => e.stopPropagation()}><div class="section-heading"><h2>Konfirmasi pelunasan</h2><button class="icon-button" title="Tutup" onClick=${() => setSettlement(null)}><i class="bi bi-x-lg"></i></button></div><p class="my-3">Lunasi ${settlement.tag} sebesar <strong>${formatAmount(settlement.amount)}</strong>?</p><p class="meta">Dicatat ke ${settlement.sheetName} dengan tanggal pembayaran hari ini.</p><div class="sheet-actions"><button class="btn btn-outline-secondary" disabled=${!!settlingTag} onClick=${() => setSettlement(null)}>Batal</button><button class="btn btn-primary" disabled=${!!settlingTag} onClick=${confirmDebtSettlement}>${settlingTag ? 'Mencatat…' : 'Ya, catat pelunasan'}</button></div></section></div>`}

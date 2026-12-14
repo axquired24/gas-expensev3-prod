@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Gas expense v3 (prod)",
   "scripts": {
+    "dev": "node scripts/dev-server.mjs",
     "deploy": "node scripts/deploy-webapp.mjs",
     "postdeploy": "git push -u github HEAD:main --force || true"
   },
