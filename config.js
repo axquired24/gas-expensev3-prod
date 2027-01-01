@@ -47,7 +47,11 @@ const EXPENSE_CATEGORY_CONFIG = {
 const EXPENSE_SHEET_ID = SHEET_CONFIG.expenseSheetId;
 
 // App Version
-const APP_VERSION = '1.1.22'; // New variable for the application version
+const APP_VERSION = '1.1.23'; // New variable for the application version
+
+// Hermes webhook for #tukang rows. Route secret comes from Script Property HERMES_TUKANG_SECRET.
+const TUKANG_WEBHOOK_URL = 'https://tukang.dibantu.my.id/p/ijan/webhooks/tukang';
+const TUKANG_SECRET_PROPERTY = 'HERMES_TUKANG_SECRET';
 
 // Webhook URL
 // IMPORTANT: Replace 'YOUR_DEPLOYED_WEB_APP_URL_HERE' with the actual URL you get

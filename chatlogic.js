@@ -6,6 +6,18 @@ const formatMsg = (chat) => {
   return valueInRow.map(splitAmountDesc).filter((value) => !!value);
 };
 
+const TUKANG_TAG_RE = /#tukang\b/i;
+
+function splitTukangRows(parsedValues) {
+  const keepRows = [];
+  const tukangRows = [];
+  parsedValues.forEach((value) => {
+    if (TUKANG_TAG_RE.test(value.raw || value.desc || '')) tukangRows.push(value);
+    else keepRows.push(value);
+  });
+  return { keepRows, tukangRows };
+}
+
 const removeUnusedStr = (str) => {
   const splitted = str.trim().split(': ');
   return splitted.length > 1 ? splitted[1] : splitted[0];
@@ -35,7 +47,8 @@ const splitAmountDesc = (str) => {
   return {
     amount,
     amountStr,
-    desc
+    desc,
+    raw: str.trim()
   };
 };
 

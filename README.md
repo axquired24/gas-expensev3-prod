@@ -38,8 +38,14 @@ npm run deploy           # creates version, updates web‑app, pushes to GitHub
 ## Config
 - `config.js` — sheet ID, version, telegram keys, webhook URL.
 - `expense_api.js` — server entry points.
-- `Index.html` — single‑page client (Preact + HTM, import map, inline styles).
+- `Index.html` — single-page client (Preact + HTM, import map, inline styles).
 - `scripts/test-settle-debt.mjs` — dependency-free Apps Script stub check for debt settlement logic (`bun scripts/test-settle-debt.mjs`).
+- `scripts/test-tukang-webhook.mjs` — stub check for `#tukang` split + Hermes webhook signing (`bun scripts/test-tukang-webhook.mjs`).
+
+## #tukang → Hermes webhook (`tukang_webhook.js`)
+- Telegram messages containing a row tagged `#tukang` still log raw to `Chat History`, but that row is skipped from the monthly `Cashbot` sheet and chat summary.
+- Each `#tukang` row is POSTed to `TUKANG_WEBHOOK_URL` (`https://tukang.dibantu.my.id/p/ijan/webhooks/tukang`) as `expense_created` with `X-Webhook-Timestamp`, `X-Webhook-Signature-V2` (HMAC-SHA256 of `timestamp + "." + rawBody`), and `X-Request-ID = record_id`.
+- Route secret must be set as Apps Script Script Property `HERMES_TUKANG_SECRET`; it is never stored in source.
 
 ## Local preview and browser storage
 

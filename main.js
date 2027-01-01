@@ -92,7 +92,8 @@ function doPost(e) {
       } // endif
       if(messageText) {
         const parsedValues = formatMsg(messageText)
-        const sheetRows = prepareForSheetRows(parsedValues, message.date, photoFileId)
+        const { keepRows, tukangRows } = splitTukangRows(parsedValues)
+        const sheetRows = prepareForSheetRows(keepRows, message.date, photoFileId)
         const sheetMonth = timestamp = Utilities.formatDate(new Date(message.date * 1000), Session.getScriptTimeZone(), 'MMM yyyy');
         const sheetName = `${SHEET_CONFIG.monthlyExpensePrefix} ${sheetMonth}`;
 
@@ -101,8 +102,17 @@ function doPost(e) {
         })
 
         let reply = "(text) " 
-        reply += generateChatSummary(parsedValues)
+        reply += generateChatSummary(keepRows)
         reply += "\n\nGoogle Sheet: " + sheetRows.length + " row(s) added."
+        if (tukangRows.length) {
+          const fwd = forwardTukangRows(tukangRows, {
+            updateId: updateId || message.message_id,
+            tanggal: Utilities.formatDate(new Date(message.date * 1000), 'Asia/Jakarta', 'yyyy-MM-dd'),
+            timestamp: message.date
+          })
+          reply += "\n#tukang: " + fwd.sent + "/" + tukangRows.length + " row diteruskan ke Hermes."
+          if (fwd.failed) reply += " Gagal: " + fwd.failed + "."
+        }
         if(isCaptionImg) {
           reply += "\nTt..tapi gambarnya belum bisa diproses ya!"
         }
