@@ -120,14 +120,12 @@ const payloads = webhookCalls().map((call) => {
   assert.equal(body.timestamp, 1798761600);
   assert.ok(Number.isInteger(body.nominal) && body.nominal < 0);
   assert.match(body.deskripsi, /#tukang/);
+  assert.equal('kategori' in body, false);
   return body;
 });
 
 assert.equal(new Set(payloads.map((p) => p.record_id)).size, 2);
-assert.deepEqual(payloads.map((p) => [p.nominal, p.kategori]), [
-  [-150000, 'jasa'],
-  [-75000, 'material'],
-]);
+assert.deepEqual(payloads.map((p) => p.nominal), [-150000, -75000]);
 
 const telegramReply = JSON.parse(telegramUpdates()[0].options.payload);
 assert.match(telegramReply.text, /#tukang: 2\/2 row diteruskan ke Hermes\./);

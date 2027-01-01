@@ -44,7 +44,7 @@ npm run deploy           # creates version, updates web‑app, pushes to GitHub
 
 ## #tukang → Hermes webhook (`tukang_webhook.js`)
 - Telegram messages containing a row tagged `#tukang` still log raw to `Chat History`, but that row is skipped from the monthly `Cashbot` sheet and chat summary.
-- Each `#tukang` row is POSTed to `TUKANG_WEBHOOK_URL` (`https://tukang.dibantu.my.id/p/ijan/webhooks/tukang`) as `expense_created` with `X-Webhook-Timestamp`, `X-Webhook-Signature-V2` (HMAC-SHA256 of `timestamp + "." + rawBody`), and `X-Request-ID = record_id`.
+- Each `#tukang` row is POSTed to `TUKANG_WEBHOOK_URL` (`https://tukang.dibantu.my.id/p/ijan/webhooks/tukang`) as `expense_created` with `X-Webhook-Timestamp`, `X-Webhook-Signature-V2` (HMAC-SHA256 of `timestamp + "." + rawBody`), and `X-Request-ID = record_id`. Payload carries `record_id`, `tanggal`, `nominal` (negative int), `deskripsi`, `timestamp` — no `kategori`; Hermes profile `ijan` decides the category.
 - Route secret must be set as Apps Script Script Property `HERMES_TUKANG_SECRET`; it is never stored in source.
 
 ## Local preview and browser storage
